@@ -87,4 +87,41 @@ describe("GestaoOverviewPage", () => {
     );
     expect(saveSettings).toHaveBeenCalledTimes(1);
   });
+
+  it("shows warning when email delivery is disabled", () => {
+    (useAdminOverview as jest.Mock).mockReturnValue({
+      isLoading: false,
+      isSaving: false,
+      isRevalidating: false,
+      isTestingEmail: false,
+      isOperationalEditable: false,
+      metrics: { projectsCount: 0, experiencesCount: 0, messagesCount: 0 },
+      feedback: null,
+      settingsForm: {
+        emailEnabled: false,
+        emailFrom: "Portfolio <onboarding@resend.dev>",
+        emailTo: "",
+        storageProvider: "local",
+        firebaseBucket: "",
+        firebaseFolder: "portfolio",
+        storagePublicBaseUrl: "/public/media",
+        projectsEnabled: true,
+        aboutEnabled: true,
+        experiencesEnabled: true,
+        contactEnabled: true,
+        adminLinkEnabled: true,
+      },
+      toggleOperationalEdit: jest.fn(),
+      toggleFlag: jest.fn(),
+      updateTextField: jest.fn(),
+      updateStorageProvider: jest.fn(),
+      saveSettings: jest.fn(),
+      revalidateCache: jest.fn(),
+      testEmailDelivery: jest.fn(),
+      dismissFeedback: jest.fn(),
+    });
+
+    render(<GestaoOverviewPage />);
+    expect(screen.getByText(ADMIN_CONSTANTS.overview.emailDisabledWarning)).toBeInTheDocument();
+  });
 });

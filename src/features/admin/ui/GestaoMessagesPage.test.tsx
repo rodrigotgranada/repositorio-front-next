@@ -45,6 +45,7 @@ describe("GestaoMessagesPage", () => {
     render(<GestaoMessagesPage />);
 
     expect(screen.getByText("Vaga Quarkus")).toBeInTheDocument();
+    expect(screen.getByText(ADMIN_CONSTANTS.messages.emailStatusLabels.SENT)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.messages.markReadButton }));
     expect(markAsRead).toHaveBeenCalledWith("m1");
 

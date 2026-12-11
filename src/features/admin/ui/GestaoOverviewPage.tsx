@@ -130,6 +130,11 @@ function OperationalSettingsCard({
         <Text size="xs" tone="secondary">
           {ADMIN_CONSTANTS.overview.emailHint}
         </Text>
+        {!form.emailEnabled ? (
+          <Text size="xs" tone="warning" weight="medium">
+            {ADMIN_CONSTANTS.overview.emailDisabledWarning}
+          </Text>
+        ) : null}
       </LayoutContainer>
 
       <LayoutContainer layout="grid-2" gap="md">

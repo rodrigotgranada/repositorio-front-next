@@ -33,7 +33,9 @@ export const ADMIN_CONSTANTS = {
       "Campos bloqueados contra alteracoes acidentais. Ative o switch ao lado apenas se precisar modificar.",
     socialShortcutLabel: "Configurar Redes Sociais",
     emailHint:
-      "A chave RESEND_API_KEY ja fica segura no Render. Aqui voce so liga o envio, deixa Remetente = Portfolio <onboarding@resend.dev> e informa seu Gmail em Destinatario (rodrigotgranada@gmail.com).",
+      "A chave RESEND_API_KEY fica segura no servidor. Se Destinatario ficar vazio, o envio usa o E-mail de contato publico de /gestao/perfil. No plano gratuito do Resend (onboarding@resend.dev), o destino precisa ser rodrigotgranada@gmail.com.",
+    emailDisabledWarning:
+      "Aviso: o envio de e-mail via Resend esta DESATIVADO. As mensagens continuam sendo salvas em /gestao/mensagens, mas voce nao recebera alerta por e-mail.",
     testEmailButton: "Testar Envio de E-mail",
     testingEmailLabel: "Testando envio...",
     testEmailFallbackError: "Nao foi possivel testar o envio de e-mail agora.",
@@ -216,5 +218,11 @@ export const ADMIN_CONSTANTS = {
     markReadSuccess: "Mensagem marcada como lida.",
     deleteSuccess: "Mensagem excluida.",
     loadError: "Erro ao carregar mensagens.",
+    emailStatusLabels: {
+      SENT: "E-mail enviado",
+      SKIPPED: "E-mail pulado (desativado/sem destino)",
+      FAILED: "Falha no envio",
+      PENDING: "Envio pendente",
+    },
   },
 } as const;

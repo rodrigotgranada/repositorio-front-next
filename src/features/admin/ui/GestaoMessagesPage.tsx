@@ -2,12 +2,19 @@
 
 import React from "react";
 import type { AdminContactMessage } from "@/shared/types";
-import { Badge, Button, LayoutContainer, Text, Title } from "@/shared/ui/atoms";
+import { Badge, type BadgeTone, Button, LayoutContainer, Text, Title } from "@/shared/ui/atoms";
 import { ConfirmModal, EmptyState, LoadingState, Toast } from "@/shared/ui/molecules";
 import { formatUtcDatePtBr } from "@/shared/utils/date";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import { useAdminMessages } from "../hooks/useAdminMessages";
 import { GestaoShell } from "./GestaoShell";
+
+const EMAIL_STATUS_MAP: Record<string, { label: string; tone: BadgeTone }> = {
+  SENT: { label: ADMIN_CONSTANTS.messages.emailStatusLabels.SENT, tone: "success" },
+  SKIPPED: { label: ADMIN_CONSTANTS.messages.emailStatusLabels.SKIPPED, tone: "warning" },
+  FAILED: { label: ADMIN_CONSTANTS.messages.emailStatusLabels.FAILED, tone: "danger" },
+  PENDING: { label: ADMIN_CONSTANTS.messages.emailStatusLabels.PENDING, tone: "neutral" },
+};
 
 function MessageCard({
   item,
@@ -18,6 +25,11 @@ function MessageCard({
   onMarkRead: (id: string) => void;
   onDelete: (item: AdminContactMessage) => void;
 }) {
+  const emailBadge = EMAIL_STATUS_MAP[item.emailNotificationStatus] ?? {
+    label: item.emailNotificationStatus,
+    tone: "neutral" as BadgeTone,
+  };
+
   return (
     <LayoutContainer layout="card" padding="md" gap="sm">
       <LayoutContainer layout="row-wrap" align="center" justify="between" gap="xs">
@@ -25,7 +37,7 @@ function MessageCard({
           <Badge tone={item.read ? "neutral" : "primary"}>
             {item.read ? ADMIN_CONSTANTS.messages.readBadge : ADMIN_CONSTANTS.messages.unreadBadge}
           </Badge>
-          <Badge tone="neutral">{item.emailNotificationStatus}</Badge>
+          <Badge tone={emailBadge.tone}>{emailBadge.label}</Badge>
         </LayoutContainer>
         <Text as="span" size="xs" tone="secondary">
           {formatUtcDatePtBr(item.createdAt)}

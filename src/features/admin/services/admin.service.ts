@@ -119,3 +119,7 @@ export async function markAdminMessageRead(id: string): Promise<AdminContactMess
 export async function deleteAdminMessage(id: string): Promise<void> {
   await api.delete(`/admin/contacts/${id}`);
 }
+
+export async function updateAdminAccountPassword(newPassword: string): Promise<void> {
+  await api.put("/admin/account/password", { newPassword });
+}

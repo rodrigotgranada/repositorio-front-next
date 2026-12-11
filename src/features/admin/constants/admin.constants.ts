@@ -107,6 +107,20 @@ export const ADMIN_CONSTANTS = {
       { value: "EMPLOYED_OPEN", label: "Aberto a conexoes" },
       { value: "UNAVAILABLE", label: "Indisponivel" },
     ] satisfies Array<{ value: AvailabilityStatus; label: string }>,
+    password: {
+      title: "Definir / Alterar Senha de Acesso",
+      subtitle:
+        "Use esta senha como acesso alternativo sem Google. Se esquecer, basta logar com Google e definir outra.",
+      formAriaLabel: "Formulario de alteracao de senha",
+      newPasswordLabel: "Nova senha (min. 8 caracteres)",
+      confirmPasswordLabel: "Confirmar nova senha",
+      submitButton: "Salvar Nova Senha",
+      savingLabel: "Salvando senha...",
+      tooShortError: "A nova senha deve ter pelo menos 8 caracteres.",
+      mismatchError: "As senhas informadas nao coincidem.",
+      successMessage: "Senha atualizada! Voce ja pode usar e-mail e senha em /autenticacao.",
+      errorMessage: "Nao foi possivel atualizar a senha agora.",
+    },
     fields: {
       fullName: "Nome completo",
       headline: "Titulo profissional (Headline)",

@@ -10,6 +10,7 @@ import {
   fetchAdminSettings,
   markAdminMessageRead,
   triggerAdminRevalidation,
+  updateAdminAccountPassword,
   updateAdminSettings,
 } from "./admin.service";
 
@@ -67,6 +68,7 @@ describe("admin.service", () => {
     await fetchAdminMessages(0, 10);
     await markAdminMessageRead("m-1");
     await deleteAdminMessage("m-1");
+    await updateAdminAccountPassword("NovaSenha@2026");
 
     expect(mockedGet).toHaveBeenCalledWith("/admin/settings");
     expect(mockedPut).toHaveBeenCalledWith("/admin/settings", expect.any(Object));
@@ -78,6 +80,9 @@ describe("admin.service", () => {
     expect(mockedGet).toHaveBeenCalledWith("/admin/contacts", { params: { page: 0, size: 10 } });
     expect(mockedPatch).toHaveBeenCalledWith("/admin/contacts/m-1/read");
     expect(mockedDelete).toHaveBeenCalledWith("/admin/contacts/m-1");
+    expect(mockedPut).toHaveBeenCalledWith("/admin/account/password", {
+      newPassword: "NovaSenha@2026",
+    });
   });
 
   it("triggers authenticated ISR revalidation", async () => {

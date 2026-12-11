@@ -15,6 +15,7 @@ import {
 import { FormField, LoadingState, SafeImage, Toast } from "@/shared/ui/molecules";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import { useAdminProfile, type ProfileFormState } from "../hooks/useAdminProfile";
+import { AdminPasswordCard } from "./AdminPasswordCard";
 import { GestaoShell } from "./GestaoShell";
 
 function ProfileBasicSection({
@@ -212,6 +213,7 @@ export function GestaoProfilePage() {
               {ADMIN_CONSTANTS.profile.saveButton}
             </Button>
           </LayoutContainer>
+          <AdminPasswordCard />
         </LayoutContainer>
       )}
     </GestaoShell>

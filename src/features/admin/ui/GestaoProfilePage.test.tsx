@@ -56,5 +56,6 @@ describe("GestaoProfilePage", () => {
 
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveButton }));
     expect(saveProfile).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(ADMIN_CONSTANTS.profile.password.title)).toBeInTheDocument();
   });
 });

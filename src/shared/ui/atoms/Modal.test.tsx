@@ -18,7 +18,9 @@ describe("Modal", () => {
         Corpo
       </Modal>
     );
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog.firstElementChild?.className).toContain("max-h-[calc(100dvh-2rem)]");
     await user.click(screen.getByRole("button", { name: "Fechar modal" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });

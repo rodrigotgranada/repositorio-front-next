@@ -16,8 +16,12 @@ describe("ImageCropCanvas", () => {
       />
     );
 
+    const viewport = screen.getByTestId("image-crop-viewport");
+    expect(viewport.className).not.toContain("items-center");
+
     const img = screen.getByRole("img", { name: "Editor de Avatar" });
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute("src", "blob:http://localhost/avatar-preview");
+    expect(img.style.maxHeight).toBe("min(48vh, 380px)");
   });
 });

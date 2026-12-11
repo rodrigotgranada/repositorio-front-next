@@ -41,8 +41,10 @@ export function Modal({
       aria-labelledby="modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
     >
-      <div className={`w-full ${SIZE_CLASSES[size]} rounded-xl border border-border-subtle bg-surface p-5 sm:p-6 shadow-xl`}>
-        <div className="mb-4 flex items-center justify-between gap-4">
+      <div
+        className={`flex max-h-[calc(100dvh-2rem)] w-full ${SIZE_CLASSES[size]} flex-col rounded-xl border border-border-subtle bg-surface p-5 sm:p-6 shadow-xl`}
+      >
+        <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
           <h3 id="modal-title" className="text-lg font-semibold text-text-primary">
             {title}
           </h3>
@@ -55,8 +57,8 @@ export function Modal({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="text-sm text-text-secondary">{children}</div>
-        {footer ? <div className="mt-6 flex justify-end gap-3">{footer}</div> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto text-sm text-text-secondary">{children}</div>
+        {footer ? <div className="mt-5 flex shrink-0 justify-end gap-3">{footer}</div> : null}
       </div>
     </div>
   );

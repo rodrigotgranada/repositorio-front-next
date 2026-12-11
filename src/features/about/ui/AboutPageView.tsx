@@ -104,7 +104,7 @@ function AboutProfileCard({ profile }: { profile: PublicProfile | null }) {
 
 export function AboutPageView({ profile, experiences, siteConfig }: AboutPageViewProps) {
   return (
-    <PublicPageShell currentPath="/sobre" siteConfig={siteConfig}>
+    <PublicPageShell currentPath="/sobre" siteConfig={siteConfig} profile={profile}>
       <SectionHeader
         eyebrow={ABOUT_CONSTANTS.eyebrow}
         title={ABOUT_CONSTANTS.title}

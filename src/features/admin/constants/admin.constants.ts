@@ -28,6 +28,11 @@ export const ADMIN_CONSTANTS = {
       adminLinkEnabled: "Exibir botao 'Painel Admin' no Header publico",
     },
     operationalTitle: "E-mail & Armazenamento",
+    emailHint:
+      "Na conta gratuita do Resend sem dominio proprio verificado, use Remetente = Portfolio <onboarding@resend.dev> e Destinatario = rodrigotgranada@gmail.com.",
+    testEmailButton: "Testar Envio de E-mail",
+    testingEmailLabel: "Testando envio...",
+    testEmailFallbackError: "Nao foi possivel testar o envio de e-mail agora.",
     fields: {
       emailEnabled: "Ativar envio transacional via Resend",
       emailFrom: "Remetente (Email From)",

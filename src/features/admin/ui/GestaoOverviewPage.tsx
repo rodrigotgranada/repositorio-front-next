@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { RefreshCw, Save } from "lucide-react";
+import { Mail, RefreshCw, Save } from "lucide-react";
 import type { UpdateAdminSettingsPayload } from "@/shared/types";
 import { Button, Input, LayoutContainer, Select, Switch, Text, Title } from "@/shared/ui/atoms";
 import { FormField, LoadingState, SectionHeader, Toast } from "@/shared/ui/molecules";
@@ -93,15 +93,20 @@ function OperationalSettingsCard({
         {ADMIN_CONSTANTS.overview.operationalTitle}
       </Title>
 
-      <LayoutContainer layout="row" align="center" justify="between" gap="sm">
-        <Text size="sm" tone="primary">
-          {ADMIN_CONSTANTS.overview.fields.emailEnabled}
+      <LayoutContainer layout="stack" gap="xs">
+        <LayoutContainer layout="row" align="center" justify="between" gap="sm">
+          <Text size="sm" tone="primary">
+            {ADMIN_CONSTANTS.overview.fields.emailEnabled}
+          </Text>
+          <Switch
+            label={ADMIN_CONSTANTS.overview.fields.emailEnabled}
+            checked={form.emailEnabled}
+            onCheckedChange={(checked) => onToggle("emailEnabled", checked)}
+          />
+        </LayoutContainer>
+        <Text size="xs" tone="secondary">
+          {ADMIN_CONSTANTS.overview.emailHint}
         </Text>
-        <Switch
-          label={ADMIN_CONSTANTS.overview.fields.emailEnabled}
-          checked={form.emailEnabled}
-          onCheckedChange={(checked) => onToggle("emailEnabled", checked)}
-        />
       </LayoutContainer>
 
       <LayoutContainer layout="grid-2" gap="md">
@@ -206,7 +211,18 @@ export function GestaoOverviewPage() {
             onTextChange={overview.updateTextField}
             onProviderChange={overview.updateStorageProvider}
           />
-          <LayoutContainer layout="row" justify="end">
+          <LayoutContainer layout="row-wrap" align="center" justify="end" gap="sm">
+            <Button
+              variant="secondary"
+              isLoading={overview.isTestingEmail}
+              disabled={overview.isTestingEmail || overview.isSaving}
+              leftIcon={<Mail size={16} />}
+              onClick={overview.testEmailDelivery}
+            >
+              {overview.isTestingEmail
+                ? ADMIN_CONSTANTS.overview.testingEmailLabel
+                : ADMIN_CONSTANTS.overview.testEmailButton}
+            </Button>
             <Button
               variant="primary"
               isLoading={overview.isSaving}

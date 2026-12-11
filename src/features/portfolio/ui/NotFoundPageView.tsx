@@ -1,12 +1,13 @@
 import React from "react";
 import { ArrowLeft, Compass } from "lucide-react";
-import type { PublicSiteConfig } from "@/shared/types";
+import type { PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { Badge, LayoutContainer, NavLink, Text, Title } from "@/shared/ui/atoms";
 import { PublicPageShell } from "@/shared/ui/organisms";
 import { NOT_FOUND_FEATURE_CONSTANTS } from "../constants/not-found.constants";
 
 export interface NotFoundPageViewProps {
   siteConfig: PublicSiteConfig;
+  profile?: PublicProfile | null;
 }
 
 function NotFoundShortcuts({ siteConfig }: { siteConfig: PublicSiteConfig }) {
@@ -32,9 +33,9 @@ function NotFoundShortcuts({ siteConfig }: { siteConfig: PublicSiteConfig }) {
   );
 }
 
-export function NotFoundPageView({ siteConfig }: NotFoundPageViewProps) {
+export function NotFoundPageView({ siteConfig, profile }: NotFoundPageViewProps) {
   return (
-    <PublicPageShell currentPath="/404" siteConfig={siteConfig}>
+    <PublicPageShell currentPath="/404" siteConfig={siteConfig} profile={profile}>
       <LayoutContainer
         as="section"
         layout="card"

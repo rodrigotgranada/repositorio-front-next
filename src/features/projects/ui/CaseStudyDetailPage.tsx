@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowLeft, ArrowUpRight, Code2, Lock } from "lucide-react";
-import type { ProjectDetail, PublicSiteConfig } from "@/shared/types";
+import type { ProjectDetail, PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { Badge, ExternalLink, LayoutContainer, NavLink, Text, Title } from "@/shared/ui/atoms";
 import { SafeImage, TagList } from "@/shared/ui/molecules";
 import { PublicPageShell } from "@/shared/ui/organisms";
@@ -11,6 +11,7 @@ import { CaseStudyGallery } from "./CaseStudyGallery";
 export interface CaseStudyDetailPageProps {
   project: ProjectDetail;
   siteConfig: PublicSiteConfig;
+  profile?: PublicProfile | null;
 }
 
 function CaseStudyLinks({ project }: { project: ProjectDetail }) {
@@ -71,13 +72,13 @@ function CaseStudySection({ title, body }: { title: string; body: string }) {
   );
 }
 
-export function CaseStudyDetailPage({ project, siteConfig }: CaseStudyDetailPageProps) {
+export function CaseStudyDetailPage({ project, siteConfig, profile }: CaseStudyDetailPageProps) {
   const statusLabel = PROJECTS_FEATURE_CONSTANTS.statusLabels[project.status];
   const statusTone = PROJECTS_FEATURE_CONSTANTS.statusTones[project.status];
   const updatedLabel = formatUtcDatePtBr(project.updatedAt);
 
   return (
-    <PublicPageShell currentPath={`/projetos/${project.slug}`} siteConfig={siteConfig}>
+    <PublicPageShell currentPath={`/projetos/${project.slug}`} siteConfig={siteConfig} profile={profile}>
       <LayoutContainer layout="row" align="center">
         <NavLink href="/projetos" variant="nav">
           <LayoutContainer layout="row" align="center" gap="xs">

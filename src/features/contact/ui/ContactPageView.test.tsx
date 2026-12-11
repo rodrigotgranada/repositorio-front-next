@@ -27,6 +27,8 @@ describe("ContactPageView", () => {
 
     expect(screen.getByText(CONTACT_CONSTANTS.pageTitle)).toBeInTheDocument();
     expect(screen.getByRole("form", { name: CONTACT_CONSTANTS.formAriaLabel })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: CONTACT_CONSTANTS.githubLabel })).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", { name: CONTACT_CONSTANTS.githubLabel })
+    ).toHaveLength(2);
   });
 });

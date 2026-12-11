@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectsCatalogPage } from "@/features/projects";
-import { fetchPublicProjects, fetchPublicSiteConfig } from "@/shared/services/public-api";
+import {
+  fetchPublicProfile,
+  fetchPublicProjects,
+  fetchPublicSiteConfig,
+} from "@/shared/services/public-api";
 
 export const revalidate = 300;
 
@@ -22,7 +26,10 @@ export default async function ProjetosPage() {
   if (!siteConfig.projectsEnabled) {
     notFound();
   }
-  const projects = await fetchPublicProjects();
+  const [projects, profile] = await Promise.all([
+    fetchPublicProjects(),
+    fetchPublicProfile(),
+  ]);
 
-  return <ProjectsCatalogPage projects={projects} siteConfig={siteConfig} />;
+  return <ProjectsCatalogPage projects={projects} siteConfig={siteConfig} profile={profile} />;
 }

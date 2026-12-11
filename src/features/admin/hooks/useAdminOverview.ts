@@ -9,6 +9,7 @@ import {
   fetchAdminMessages,
   fetchAdminProjects,
   fetchAdminSettings,
+  testAdminEmailDelivery,
   triggerAdminRevalidation,
   updateAdminSettings,
 } from "../services/admin.service";
@@ -61,6 +62,7 @@ export function useAdminOverview() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isRevalidating, setIsRevalidating] = useState(false);
+  const [isTestingEmail, setIsTestingEmail] = useState(false);
   const [settingsForm, setSettingsForm] = useState<UpdateAdminSettingsPayload | null>(null);
   const [metrics, setMetrics] = useState<OverviewMetrics>({
     projectsCount: 0,
@@ -158,10 +160,27 @@ export function useAdminOverview() {
     }
   };
 
+  const testEmailDelivery = async () => {
+    setIsTestingEmail(true);
+    setFeedback(null);
+    try {
+      const result = await testAdminEmailDelivery();
+      setFeedback({
+        type: result.status === "SENT" ? "success" : "error",
+        message: result.detail,
+      });
+    } catch {
+      setFeedback({ type: "error", message: ADMIN_CONSTANTS.overview.testEmailFallbackError });
+    } finally {
+      setIsTestingEmail(false);
+    }
+  };
+
   return {
     isLoading,
     isSaving,
     isRevalidating,
+    isTestingEmail,
     settingsForm,
     metrics,
     feedback,
@@ -170,6 +189,7 @@ export function useAdminOverview() {
     updateStorageProvider,
     saveSettings,
     revalidateCache,
+    testEmailDelivery,
     dismissFeedback: () => setFeedback(null),
   };
 }

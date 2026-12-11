@@ -123,3 +123,13 @@ export async function deleteAdminMessage(id: string): Promise<void> {
 export async function updateAdminAccountPassword(newPassword: string): Promise<void> {
   await api.put("/admin/account/password", { newPassword });
 }
+
+export interface TestEmailResponse {
+  status: "SENT" | "SKIPPED" | "FAILED";
+  detail: string;
+}
+
+export async function testAdminEmailDelivery(): Promise<TestEmailResponse> {
+  const response = await api.post<TestEmailResponse>("/admin/settings/test-email");
+  return response.data;
+}

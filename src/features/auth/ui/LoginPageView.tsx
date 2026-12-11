@@ -2,7 +2,7 @@
 
 import React from "react";
 import { LockKeyhole, LogIn } from "lucide-react";
-import type { PublicSiteConfig } from "@/shared/types";
+import type { PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { Badge, Button, Form, Input, LayoutContainer, Text } from "@/shared/ui/atoms";
 import { FormField, SectionHeader, Toast } from "@/shared/ui/molecules";
 import { PublicPageShell } from "@/shared/ui/organisms";
@@ -11,6 +11,7 @@ import { useAuthLogin } from "../hooks/useAuthLogin";
 
 export interface LoginPageViewProps {
   siteConfig: PublicSiteConfig;
+  profile?: PublicProfile | null;
 }
 
 interface GoogleLoginBoxProps {
@@ -55,11 +56,11 @@ function GoogleLoginBox({
   );
 }
 
-export function LoginPageView({ siteConfig }: LoginPageViewProps) {
+export function LoginPageView({ siteConfig, profile }: LoginPageViewProps) {
   const auth = useAuthLogin();
 
   return (
-    <PublicPageShell currentPath="/autenticacao" siteConfig={siteConfig}>
+    <PublicPageShell currentPath="/autenticacao" siteConfig={siteConfig} profile={profile}>
       <SectionHeader
         eyebrow={AUTH_CONSTANTS.eyebrow}
         title={AUTH_CONSTANTS.pageTitle}

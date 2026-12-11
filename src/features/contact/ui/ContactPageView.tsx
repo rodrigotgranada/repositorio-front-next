@@ -65,7 +65,7 @@ function ContactChannelsCard({ profile }: { profile: PublicProfile | null }) {
 
 export function ContactPageView({ profile, siteConfig }: ContactPageViewProps) {
   return (
-    <PublicPageShell currentPath="/contato" siteConfig={siteConfig}>
+    <PublicPageShell currentPath="/contato" siteConfig={siteConfig} profile={profile}>
       <SectionHeader
         eyebrow={CONTACT_CONSTANTS.eyebrow}
         title={CONTACT_CONSTANTS.pageTitle}

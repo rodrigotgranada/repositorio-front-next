@@ -28,11 +28,13 @@ describe("GestaoOverviewPage", () => {
     const user = userEvent.setup();
     const toggleFlag = jest.fn();
     const saveSettings = jest.fn();
+    const testEmailDelivery = jest.fn();
 
     (useAdminOverview as jest.Mock).mockReturnValue({
       isLoading: false,
       isSaving: false,
       isRevalidating: false,
+      isTestingEmail: false,
       metrics: { projectsCount: 3, experiencesCount: 2, messagesCount: 7 },
       feedback: null,
       settingsForm: {
@@ -54,6 +56,7 @@ describe("GestaoOverviewPage", () => {
       updateStorageProvider: jest.fn(),
       saveSettings,
       revalidateCache: jest.fn(),
+      testEmailDelivery,
       dismissFeedback: jest.fn(),
     });
 
@@ -66,6 +69,11 @@ describe("GestaoOverviewPage", () => {
 
     await user.click(screen.getByLabelText(ADMIN_CONSTANTS.overview.switches.adminLinkEnabled));
     expect(toggleFlag).toHaveBeenCalledWith("adminLinkEnabled", false);
+
+    await user.click(
+      screen.getByRole("button", { name: ADMIN_CONSTANTS.overview.testEmailButton })
+    );
+    expect(testEmailDelivery).toHaveBeenCalledTimes(1);
 
     await user.click(
       screen.getByRole("button", { name: ADMIN_CONSTANTS.overview.saveSettingsButton })

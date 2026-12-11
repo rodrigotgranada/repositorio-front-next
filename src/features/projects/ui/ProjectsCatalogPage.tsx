@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { ProjectSummary, PublicSiteConfig } from "@/shared/types";
+import type { ProjectSummary, PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { Button, Input, LayoutContainer } from "@/shared/ui/atoms";
 import { EmptyState, SectionHeader } from "@/shared/ui/molecules";
 import { ProjectCard, PublicPageShell } from "@/shared/ui/organisms";
@@ -11,13 +11,14 @@ import { useProjectsFilter } from "../hooks/useProjectsFilter";
 export interface ProjectsCatalogPageProps {
   projects: ProjectSummary[];
   siteConfig: PublicSiteConfig;
+  profile?: PublicProfile | null;
 }
 
-export function ProjectsCatalogPage({ projects, siteConfig }: ProjectsCatalogPageProps) {
+export function ProjectsCatalogPage({ projects, siteConfig, profile }: ProjectsCatalogPageProps) {
   const filter = useProjectsFilter(projects);
 
   return (
-    <PublicPageShell currentPath="/projetos" siteConfig={siteConfig}>
+    <PublicPageShell currentPath="/projetos" siteConfig={siteConfig} profile={profile}>
       <SectionHeader
         eyebrow={PROJECTS_FEATURE_CONSTANTS.catalogEyebrow}
         title={PROJECTS_FEATURE_CONSTANTS.catalogTitle}

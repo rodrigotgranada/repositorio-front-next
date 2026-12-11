@@ -9,6 +9,7 @@ import {
   fetchAdminProjects,
   fetchAdminSettings,
   markAdminMessageRead,
+  testAdminEmailDelivery,
   triggerAdminRevalidation,
   updateAdminAccountPassword,
   updateAdminSettings,
@@ -86,6 +87,11 @@ describe("admin.service", () => {
   });
 
   it("triggers authenticated ISR revalidation", async () => {
+    const mockedPost = api.post as jest.Mock;
+    mockedPost.mockResolvedValueOnce({ data: { status: "SENT", detail: "ok" } });
+    await testAdminEmailDelivery();
+    expect(mockedPost).toHaveBeenCalledWith("/admin/settings/test-email");
+
     global.fetch = jest.fn().mockResolvedValueOnce({ ok: true } as Response);
     expect(await triggerAdminRevalidation(null)).toBe(false);
     expect(await triggerAdminRevalidation("jwt-1")).toBe(true);

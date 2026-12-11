@@ -6,6 +6,7 @@ import {
   fetchAdminMessages,
   fetchAdminProjects,
   fetchAdminSettings,
+  testAdminEmailDelivery,
   triggerAdminRevalidation,
   updateAdminSettings,
 } from "../services/admin.service";
@@ -18,6 +19,7 @@ jest.mock("../services/admin.service", () => ({
   fetchAdminMessages: jest.fn(),
   updateAdminSettings: jest.fn(),
   triggerAdminRevalidation: jest.fn(),
+  testAdminEmailDelivery: jest.fn(),
 }));
 
 const MOCK_SETTINGS = {
@@ -79,5 +81,14 @@ describe("useAdminOverview", () => {
     );
     expect(triggerAdminRevalidation).toHaveBeenCalledWith("jwt-admin");
     expect(result.current.feedback?.message).toBe(ADMIN_CONSTANTS.overview.saveSettingsSuccess);
+
+    (testAdminEmailDelivery as jest.Mock).mockResolvedValueOnce({
+      status: "SENT",
+      detail: "Email delivered",
+    });
+    await act(async () => {
+      await result.current.testEmailDelivery();
+    });
+    expect(result.current.feedback).toEqual({ type: "success", message: "Email delivered" });
   });
 });

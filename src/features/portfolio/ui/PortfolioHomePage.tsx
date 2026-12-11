@@ -38,7 +38,7 @@ export function PortfolioHomePage({
   siteConfig,
 }: PortfolioHomePageProps) {
   return (
-    <PublicPageShell currentPath="/" siteConfig={siteConfig}>
+    <PublicPageShell currentPath="/" siteConfig={siteConfig} profile={profile}>
       <HeroSection profile={profile} siteConfig={siteConfig} />
       <TechStackSection stacks={profile?.stacks ?? []} />
       {siteConfig.projectsEnabled ? <FeaturedProjectsSection projects={projects} /> : null}

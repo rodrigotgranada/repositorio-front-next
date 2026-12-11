@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyDetailPage } from "@/features/projects";
 import {
+  fetchPublicProfile,
   fetchPublicProjectBySlug,
   fetchPublicProjects,
   fetchPublicSiteConfig,
@@ -55,7 +56,10 @@ export default async function ProjetoDetalhePage({ params }: CaseStudyPageProps)
     notFound();
   }
 
-  const project = await fetchPublicProjectBySlug(slug);
+  const [project, profile] = await Promise.all([
+    fetchPublicProjectBySlug(slug),
+    fetchPublicProfile(),
+  ]);
   if (!project) {
     notFound();
   }
@@ -63,7 +67,7 @@ export default async function ProjetoDetalhePage({ params }: CaseStudyPageProps)
   return (
     <>
       <JsonLdScript data={buildProjectJsonLd(project)} />
-      <CaseStudyDetailPage project={project} siteConfig={siteConfig} />
+      <CaseStudyDetailPage project={project} siteConfig={siteConfig} profile={profile} />
     </>
   );
 }

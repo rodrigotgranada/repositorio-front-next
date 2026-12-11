@@ -15,7 +15,7 @@ export type LayoutGap = "none" | "xs" | "sm" | "md" | "lg";
 export type LayoutAlign = "stretch" | "start" | "center" | "end";
 export type LayoutJustify = "start" | "center" | "between" | "end";
 export type LayoutPadding = "none" | "sm" | "md" | "lg";
-export type LayoutVisibility = "all" | "mobile-only" | "desktop-only";
+export type LayoutVisibility = "all" | "mobile-only" | "desktop-only" | "sr-only";
 
 export interface LayoutContainerProps {
   children: React.ReactNode;
@@ -30,6 +30,7 @@ export interface LayoutContainerProps {
   grow?: boolean;
   fullWidth?: boolean;
   ariaLabel?: string;
+  ariaHidden?: boolean;
 }
 
 const KIND_CLASSES: Record<LayoutKind, string> = {
@@ -77,9 +78,12 @@ const VISIBILITY_CLASSES: Record<LayoutVisibility, string> = {
   all: "",
   "mobile-only": "md:hidden",
   "desktop-only": "hidden md:flex",
+  "sr-only": "sr-only",
 };
 
-function buildContainerClasses(options: Omit<LayoutContainerProps, "children" | "as" | "ariaLabel">): string {
+function buildContainerClasses(
+  options: Omit<LayoutContainerProps, "children" | "as" | "ariaLabel" | "ariaHidden">
+): string {
   return [
     KIND_CLASSES[options.layout ?? "stack"],
     GAP_CLASSES[options.gap ?? "sm"],
@@ -99,11 +103,12 @@ export function LayoutContainer({
   children,
   as = "div",
   ariaLabel,
+  ariaHidden,
   ...styleProps
 }: LayoutContainerProps) {
   const Tag = as;
   return (
-    <Tag aria-label={ariaLabel} className={buildContainerClasses(styleProps)}>
+    <Tag aria-label={ariaLabel} aria-hidden={ariaHidden} className={buildContainerClasses(styleProps)}>
       {children}
     </Tag>
   );

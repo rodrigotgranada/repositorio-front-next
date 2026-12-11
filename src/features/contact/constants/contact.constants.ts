@@ -1,0 +1,36 @@
+export const CONTACT_CONSTANTS = {
+  eyebrow: "Contato Direto",
+  pageTitle: "Vamos Conversar",
+  pageSubtitle:
+    "Preencha o formulario para propostas, consultoria tecnica ou oportunidades de engenharia.",
+  formAriaLabel: "Formulario de contato",
+  channelsTitle: "Canais Alternativos",
+  channelsSubtitle: "Voce tambem pode falar diretamente pelos canais abaixo.",
+  emailLabel: "E-mail direto",
+  linkedinLabel: "LinkedIn",
+  githubLabel: "GitHub",
+  whatsappLabel: "WhatsApp",
+  submitLabel: "Enviar Mensagem",
+  submittingLabel: "Enviando...",
+  successMessage: "Mensagem recebida! Retornarei em breve no e-mail informado.",
+  errorMessage: "Nao foi possivel enviar sua mensagem agora. Tente novamente em instantes.",
+  fields: {
+    senderName: { label: "Seu nome", placeholder: "Ex.: Ana Silva" },
+    senderEmail: { label: "Seu e-mail", placeholder: "ana@empresa.com" },
+    subject: { label: "Assunto", placeholder: "Proposta de arquitetura ou vaga" },
+    message: {
+      label: "Mensagem",
+      placeholder: "Descreva o contexto, prazo ou detalhes do projeto...",
+    },
+    website: { label: "Site (nao preencher)" },
+  },
+  validation: {
+    senderNameMin: "Informe seu nome com pelo menos 2 caracteres.",
+    senderNameMax: "O nome deve ter no maximo 120 caracteres.",
+    senderEmailInvalid: "Informe um e-mail valido.",
+    subjectMin: "Informe um assunto com pelo menos 3 caracteres.",
+    subjectMax: "O assunto deve ter no maximo 180 caracteres.",
+    messageMin: "Escreva uma mensagem com pelo menos 10 caracteres.",
+    messageMax: "A mensagem deve ter no maximo 4000 caracteres.",
+  },
+} as const;

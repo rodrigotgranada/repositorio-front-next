@@ -7,9 +7,10 @@ describe("sanitize utils", () => {
     expect(isBlobUrl(null)).toBe(false);
   });
 
-  it("validates safe relative and http/https URLs", () => {
+  it("validates safe relative, mailto and http/https URLs", () => {
     expect(isValidSafeUrl("/public/media/avatar.png")).toBe(true);
     expect(isValidSafeUrl("https://cdn.example.com/file.pdf")).toBe(true);
+    expect(isValidSafeUrl("mailto:contato@rodrigo.dev")).toBe(true);
     expect(isValidSafeUrl("blob:http://localhost/123")).toBe(false);
     expect(isValidSafeUrl("javascript:alert(1)")).toBe(false);
     expect(isValidSafeUrl("//evil.com/x.png")).toBe(false);
@@ -23,5 +24,6 @@ describe("sanitize utils", () => {
       "https://cdn.example.com/a.png"
     );
     expect(resolveMediaSrc("blob:http://localhost/abc")).toBeNull();
+    expect(resolveMediaSrc("mailto:contato@rodrigo.dev")).toBeNull();
   });
 });

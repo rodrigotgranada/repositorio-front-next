@@ -19,4 +19,28 @@ describe("PublicHeader", () => {
     await user.click(screen.getByRole("button", { name: PUBLIC_HEADER_CONSTANTS.closeMenuLabel }));
     expect(screen.queryByLabelText("Menu mobile")).not.toBeInTheDocument();
   });
+
+  it("hides disabled modules from desktop and mobile navigation", async () => {
+    const user = userEvent.setup();
+    render(
+      <PublicHeader
+        currentPath="/"
+        siteConfig={{
+          projectsEnabled: false,
+          aboutEnabled: true,
+          experiencesEnabled: false,
+          contactEnabled: false,
+        }}
+      />
+    );
+
+    expect(screen.getByRole("link", { name: "Inicio" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sobre" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Projetos" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Contato" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: PUBLIC_HEADER_CONSTANTS.openMenuLabel }));
+    expect(screen.queryByRole("link", { name: "Projetos" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Contato" })).not.toBeInTheDocument();
+  });
 });

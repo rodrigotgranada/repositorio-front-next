@@ -18,6 +18,9 @@ export function isValidSafeUrl(url: string | null | undefined): boolean {
   }
   try {
     const parsed = new URL(trimmed);
+    if (parsed.protocol === "mailto:") {
+      return parsed.pathname.includes("@") && !/[\r\n]/.test(trimmed);
+    }
     return parsed.protocol === "http:" || parsed.protocol === "https:";
   } catch {
     return false;
@@ -29,6 +32,9 @@ export function resolveMediaSrc(url: string | null | undefined, apiBaseUrl?: str
     return null;
   }
   const trimmed = url!.trim();
+  if (trimmed.toLowerCase().startsWith("mailto:")) {
+    return null;
+  }
   if (!trimmed.startsWith("/")) {
     return trimmed;
   }

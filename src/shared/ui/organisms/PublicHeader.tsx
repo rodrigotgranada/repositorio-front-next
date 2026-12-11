@@ -3,14 +3,16 @@
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { DEFAULT_SITE_CONFIG, type PublicSiteConfig } from "@/shared/types";
 import { Button } from "@/shared/ui/atoms/Button";
 import { LayoutContainer } from "@/shared/ui/atoms/LayoutContainer";
 import { NavLink } from "@/shared/ui/atoms/NavLink";
 import { ThemeToggle } from "@/shared/ui/molecules/ThemeToggle";
-import { PUBLIC_HEADER_CONSTANTS } from "./PublicHeader.constants";
+import { PUBLIC_HEADER_CONSTANTS, type PublicNavItem } from "./PublicHeader.constants";
 
 export interface PublicHeaderProps {
   currentPath?: string;
+  siteConfig?: PublicSiteConfig;
 }
 
 function isRouteActive(activePath: string, targetHref: string): boolean {
@@ -20,10 +22,22 @@ function isRouteActive(activePath: string, targetHref: string): boolean {
   return activePath === targetHref || activePath.startsWith(`${targetHref}/`);
 }
 
-export function PublicHeader({ currentPath = "/" }: PublicHeaderProps) {
+function resolveVisibleLinks(siteConfig: PublicSiteConfig): PublicNavItem[] {
+  return PUBLIC_HEADER_CONSTANTS.links.filter((item) => {
+    if (!item.moduleKey) {
+      return true;
+    }
+    return siteConfig[item.moduleKey];
+  });
+}
+
+export function PublicHeader(rawProps: PublicHeaderProps) {
+  const currentPath = rawProps.currentPath ?? "/";
+  const siteConfig = rawProps.siteConfig ?? DEFAULT_SITE_CONFIG;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const activePath = pathname || currentPath;
+  const visibleLinks = resolveVisibleLinks(siteConfig);
 
   return (
     <LayoutContainer as="header" layout="surface" padding="sm">
@@ -41,7 +55,7 @@ export function PublicHeader({ currentPath = "/" }: PublicHeaderProps) {
             visibility="desktop-only"
             ariaLabel="Navegacao principal"
           >
-            {PUBLIC_HEADER_CONSTANTS.links.map((item) => (
+            {visibleLinks.map((item) => (
               <NavLink key={item.href} href={item.href} active={isRouteActive(activePath, item.href)}>
                 {item.label}
               </NavLink>
@@ -82,7 +96,7 @@ export function PublicHeader({ currentPath = "/" }: PublicHeaderProps) {
             visibility="mobile-only"
             ariaLabel="Menu mobile"
           >
-            {PUBLIC_HEADER_CONSTANTS.links.map((item) => (
+            {visibleLinks.map((item) => (
               <NavLink
                 key={item.href}
                 href={item.href}

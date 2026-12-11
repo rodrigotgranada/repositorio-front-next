@@ -25,15 +25,59 @@ import { useAdminProfile, type ProfileFormState } from "../hooks/useAdminProfile
 import { AdminPasswordCard } from "./AdminPasswordCard";
 import { GestaoShell } from "./GestaoShell";
 
+function SectionSaveFooter({
+  label,
+  isLoading,
+  disabled,
+  onSave,
+}: {
+  label: string;
+  isLoading: boolean;
+  disabled: boolean;
+  onSave: () => void;
+}) {
+  return (
+    <LayoutContainer layout="divider" gap="none">
+      <LayoutContainer layout="row" justify="end">
+        <Button
+          variant="primary"
+          size="sm"
+          isLoading={isLoading}
+          disabled={disabled}
+          leftIcon={<Save size={15} />}
+          onClick={onSave}
+        >
+          {label}
+        </Button>
+      </LayoutContainer>
+    </LayoutContainer>
+  );
+}
+
 function ProfileBasicSection({
   form,
+  isSaving,
+  disabled,
   onUpdate,
+  onSave,
 }: {
   form: ProfileFormState;
+  isSaving: boolean;
+  disabled: boolean;
   onUpdate: <K extends keyof ProfileFormState>(key: K, value: ProfileFormState[K]) => void;
+  onSave: () => void;
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
+      <LayoutContainer layout="stack" gap="xs">
+        <Title as="h3" size="md">
+          {ADMIN_CONSTANTS.profile.fields.basicTitle}
+        </Title>
+        <Text size="xs" tone="secondary">
+          {ADMIN_CONSTANTS.profile.fields.basicSubtitle}
+        </Text>
+      </LayoutContainer>
+
       <LayoutContainer layout="grid-2" gap="md">
         <FormField label={ADMIN_CONSTANTS.profile.fields.fullName} required>
           <Input value={form.fullName} onChange={(e) => onUpdate("fullName", e.target.value)} />
@@ -60,6 +104,13 @@ function ProfileBasicSection({
       <FormField label={ADMIN_CONSTANTS.profile.fields.bio} required>
         <Textarea rows={4} value={form.bio} onChange={(e) => onUpdate("bio", e.target.value)} />
       </FormField>
+
+      <SectionSaveFooter
+        label={ADMIN_CONSTANTS.profile.saveBasicButton}
+        isLoading={isSaving}
+        disabled={disabled}
+        onSave={onSave}
+      />
     </LayoutContainer>
   );
 }
@@ -124,16 +175,22 @@ function SocialLinkRow({
 
 function ProfileSocialLinksSection({
   form,
+  isSaving,
+  disabled,
   onUpdateField,
   onAddSocial,
   onUpdateSocial,
   onRemoveSocial,
+  onSave,
 }: {
   form: ProfileFormState;
+  isSaving: boolean;
+  disabled: boolean;
   onUpdateField: <K extends keyof ProfileFormState>(key: K, value: ProfileFormState[K]) => void;
   onAddSocial: () => void;
   onUpdateSocial: (index: number, field: "network" | "handle", value: string) => void;
   onRemoveSocial: (index: number) => void;
+  onSave: () => void;
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
@@ -187,6 +244,13 @@ function ProfileSocialLinksSection({
           </LayoutContainer>
         )}
       </LayoutContainer>
+
+      <SectionSaveFooter
+        label={ADMIN_CONSTANTS.profile.saveChannelsButton}
+        isLoading={isSaving}
+        disabled={disabled}
+        onSave={onSave}
+      />
     </LayoutContainer>
   );
 }
@@ -195,19 +259,34 @@ function ProfileMediaSection({
   form,
   isUploadingAvatar,
   isUploadingResume,
+  isSaving,
+  disabled,
   onUpdate,
   onUploadAvatar,
   onUploadResume,
+  onSave,
 }: {
   form: ProfileFormState;
   isUploadingAvatar: boolean;
   isUploadingResume: boolean;
+  isSaving: boolean;
+  disabled: boolean;
   onUpdate: <K extends keyof ProfileFormState>(key: K, value: ProfileFormState[K]) => void;
   onUploadAvatar: (file: File) => void;
   onUploadResume: (file: File) => void;
+  onSave: () => void;
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
+      <LayoutContainer layout="stack" gap="xs">
+        <Title as="h3" size="md">
+          {ADMIN_CONSTANTS.profile.fields.mediaTitle}
+        </Title>
+        <Text size="xs" tone="secondary">
+          {ADMIN_CONSTANTS.profile.fields.mediaSubtitle}
+        </Text>
+      </LayoutContainer>
+
       <LayoutContainer layout="grid-2" gap="md">
         <LayoutContainer layout="stack" gap="xs">
           <FormField label={ADMIN_CONSTANTS.profile.fields.avatarUrl}>
@@ -238,27 +317,45 @@ function ProfileMediaSection({
           />
         </LayoutContainer>
       </LayoutContainer>
+
+      <SectionSaveFooter
+        label={ADMIN_CONSTANTS.profile.saveMediaButton}
+        isLoading={isSaving}
+        disabled={disabled}
+        onSave={onSave}
+      />
     </LayoutContainer>
   );
 }
 
 function ProfileStacksSection({
   form,
+  isSaving,
+  disabled,
   onAddStack,
   onUpdateStack,
   onRemoveStack,
+  onSave,
 }: {
   form: ProfileFormState;
+  isSaving: boolean;
+  disabled: boolean;
   onAddStack: () => void;
   onUpdateStack: (idx: number, field: "category" | "name", value: string) => void;
   onRemoveStack: (idx: number) => void;
+  onSave: () => void;
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
       <LayoutContainer layout="row-wrap" align="center" justify="between" gap="sm">
-        <Title as="h3" size="md">
-          {ADMIN_CONSTANTS.profile.fields.stacksTitle}
-        </Title>
+        <LayoutContainer layout="stack" gap="xs">
+          <Title as="h3" size="md">
+            {ADMIN_CONSTANTS.profile.fields.stacksTitle}
+          </Title>
+          <Text size="xs" tone="secondary">
+            {ADMIN_CONSTANTS.profile.fields.stacksSubtitle}
+          </Text>
+        </LayoutContainer>
         <Button variant="secondary" size="sm" leftIcon={<Plus size={14} />} onClick={onAddStack}>
           {ADMIN_CONSTANTS.profile.addStackButton}
         </Button>
@@ -292,6 +389,13 @@ function ProfileStacksSection({
           </LayoutContainer>
         ))}
       </LayoutContainer>
+
+      <SectionSaveFooter
+        label={ADMIN_CONSTANTS.profile.saveStacksButton}
+        isLoading={isSaving}
+        disabled={disabled}
+        onSave={onSave}
+      />
     </LayoutContainer>
   );
 }
@@ -314,39 +418,43 @@ export function GestaoProfilePage() {
         <LoadingState />
       ) : (
         <LayoutContainer layout="stack" gap="md">
-          <ProfileBasicSection form={vm.form} onUpdate={vm.updateField} />
+          <ProfileBasicSection
+            form={vm.form}
+            isSaving={vm.savingSection === "basic"}
+            disabled={busy}
+            onUpdate={vm.updateField}
+            onSave={vm.saveBasicInfo}
+          />
           <ProfileSocialLinksSection
             form={vm.form}
+            isSaving={vm.savingSection === "channels"}
+            disabled={busy}
             onUpdateField={vm.updateField}
             onAddSocial={vm.addSocialLink}
             onUpdateSocial={vm.updateSocialLink}
             onRemoveSocial={vm.removeSocialLink}
+            onSave={vm.saveChannels}
           />
           <ProfileMediaSection
             form={vm.form}
             isUploadingAvatar={vm.isUploadingAvatar}
             isUploadingResume={vm.isUploadingResume}
+            isSaving={vm.savingSection === "media"}
+            disabled={busy}
             onUpdate={vm.updateField}
             onUploadAvatar={vm.openAvatarEditor}
             onUploadResume={vm.uploadResumePdf}
+            onSave={vm.saveMedia}
           />
           <ProfileStacksSection
             form={vm.form}
+            isSaving={vm.savingSection === "stacks"}
+            disabled={busy}
             onAddStack={vm.addStack}
             onUpdateStack={vm.updateStack}
             onRemoveStack={vm.removeStack}
+            onSave={vm.saveStacks}
           />
-          <LayoutContainer layout="row" justify="end">
-            <Button
-              variant="primary"
-              isLoading={vm.isSaving}
-              disabled={busy}
-              leftIcon={<Save size={16} />}
-              onClick={vm.saveProfile}
-            >
-              {ADMIN_CONSTANTS.profile.saveButton}
-            </Button>
-          </LayoutContainer>
           <AdminPasswordCard />
         </LayoutContainer>
       )}

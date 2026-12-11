@@ -8,6 +8,10 @@ import type {
   PublicExperience,
   PublicProfile,
   UpdateAdminSettingsPayload,
+  UpdateProfileBasicPayload,
+  UpdateProfileChannelsPayload,
+  UpdateProfileMediaPayload,
+  UpdateProfileStacksPayload,
   UpsertExperiencePayload,
   UpsertProfilePayload,
   UpsertProjectPayload,
@@ -74,6 +78,34 @@ export async function fetchAdminProfile(): Promise<PublicProfile | null> {
 
 export async function upsertAdminProfile(payload: UpsertProfilePayload): Promise<PublicProfile> {
   const response = await api.put<PublicProfile>("/admin/profile", payload);
+  return response.data;
+}
+
+export async function updateAdminProfileBasic(
+  payload: UpdateProfileBasicPayload
+): Promise<PublicProfile> {
+  const response = await api.patch<PublicProfile>("/admin/profile/basic", payload);
+  return response.data;
+}
+
+export async function updateAdminProfileChannels(
+  payload: UpdateProfileChannelsPayload
+): Promise<PublicProfile> {
+  const response = await api.patch<PublicProfile>("/admin/profile/channels", payload);
+  return response.data;
+}
+
+export async function updateAdminProfileMedia(
+  payload: UpdateProfileMediaPayload
+): Promise<PublicProfile> {
+  const response = await api.patch<PublicProfile>("/admin/profile/media", payload);
+  return response.data;
+}
+
+export async function updateAdminProfileStacks(
+  payload: UpdateProfileStacksPayload
+): Promise<PublicProfile> {
+  const response = await api.patch<PublicProfile>("/admin/profile/stacks", payload);
   return response.data;
 }
 

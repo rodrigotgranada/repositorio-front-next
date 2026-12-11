@@ -13,14 +13,18 @@ jest.mock("./GestaoShell", () => ({
 }));
 
 describe("GestaoProfilePage", () => {
-  it("renders dynamic social links array controls and triggers add/save", async () => {
+  it("renders per-section save buttons and dynamic social links controls", async () => {
     const user = userEvent.setup();
-    const saveProfile = jest.fn();
+    const saveBasicInfo = jest.fn();
+    const saveChannels = jest.fn();
+    const saveMedia = jest.fn();
+    const saveStacks = jest.fn();
     const addSocialLink = jest.fn();
     const addStack = jest.fn();
 
     (useAdminProfile as jest.Mock).mockReturnValue({
       isLoading: false,
+      savingSection: null,
       isSaving: false,
       isUploadingAvatar: false,
       isUploadingResume: false,
@@ -51,7 +55,10 @@ describe("GestaoProfilePage", () => {
       closeAvatarEditor: jest.fn(),
       confirmAvatarUpload: jest.fn(),
       uploadResumePdf: jest.fn(),
-      saveProfile,
+      saveBasicInfo,
+      saveChannels,
+      saveMedia,
+      saveStacks,
       dismissFeedback: jest.fn(),
     });
 
@@ -71,7 +78,18 @@ describe("GestaoProfilePage", () => {
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.addStackButton }));
     expect(addStack).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveButton }));
-    expect(saveProfile).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveBasicButton }));
+    expect(saveBasicInfo).toHaveBeenCalledTimes(1);
+
+    await user.click(
+      screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveChannelsButton })
+    );
+    expect(saveChannels).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveMediaButton }));
+    expect(saveMedia).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveStacksButton }));
+    expect(saveStacks).toHaveBeenCalledTimes(1);
   });
 });

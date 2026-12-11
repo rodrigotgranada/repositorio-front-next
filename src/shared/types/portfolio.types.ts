@@ -116,6 +116,29 @@ export interface UpsertProfilePayload {
   socialLinks: ProfileSocialLink[];
 }
 
+export interface UpdateProfileBasicPayload {
+  fullName: string;
+  headline: string;
+  pitch: string;
+  bio: string;
+  location: string | null;
+  availabilityStatus: AvailabilityStatus;
+}
+
+export interface UpdateProfileChannelsPayload {
+  contactEmail: string;
+  socialLinks: ProfileSocialLink[];
+}
+
+export interface UpdateProfileMediaPayload {
+  avatarUrl: string | null;
+  resumePdfUrl: string | null;
+}
+
+export interface UpdateProfileStacksPayload {
+  stacks: ProfileStackItem[];
+}
+
 export interface UpsertProjectPayload {
   title: string;
   slug: string | null;

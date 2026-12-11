@@ -9,16 +9,24 @@ import type {
   ProfileStackItem,
   PublicProfile,
   SocialNetwork,
-  UpsertProfilePayload,
+  UpdateProfileBasicPayload,
+  UpdateProfileChannelsPayload,
+  UpdateProfileMediaPayload,
+  UpdateProfileStacksPayload,
 } from "@/shared/types";
 import { legacyProfileToEditableLinks } from "@/shared/utils/social-links";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import {
   fetchAdminProfile,
   triggerAdminRevalidation,
-  upsertAdminProfile,
+  updateAdminProfileBasic,
+  updateAdminProfileChannels,
+  updateAdminProfileMedia,
+  updateAdminProfileStacks,
 } from "../services/admin.service";
 import type { FeedbackNotice } from "./useAdminOverview";
+
+export type ProfileSectionKey = "basic" | "channels" | "media" | "stacks";
 
 export interface ProfileFormState {
   fullName: string;
@@ -75,7 +83,7 @@ function toFormState(profile: PublicProfile): ProfileFormState {
   };
 }
 
-function toPayload(form: ProfileFormState): UpsertProfilePayload {
+function toBasicPayload(form: ProfileFormState): UpdateProfileBasicPayload {
   return {
     fullName: form.fullName,
     headline: form.headline,
@@ -83,20 +91,30 @@ function toPayload(form: ProfileFormState): UpsertProfilePayload {
     bio: form.bio,
     location: form.location.trim() || null,
     availabilityStatus: form.availabilityStatus,
+  };
+}
+
+function toChannelsPayload(form: ProfileFormState): UpdateProfileChannelsPayload {
+  return {
     contactEmail: form.contactEmail,
-    githubUrl: null,
-    linkedinUrl: null,
-    whatsappUrl: null,
-    instagramUrl: null,
-    twitterUrl: null,
-    avatarUrl: form.avatarUrl.trim() || null,
-    resumePdfUrl: form.resumePdfUrl.trim() || null,
-    stacks: form.stacks
-      .filter((s) => s.category.trim() && s.name.trim())
-      .map((s, idx) => ({ category: s.category.trim(), name: s.name.trim(), displayOrder: idx })),
     socialLinks: form.socialLinks
       .filter((l) => l.handle.trim())
       .map((l, idx) => ({ network: l.network, handle: l.handle.trim(), displayOrder: idx })),
+  };
+}
+
+function toMediaPayload(form: ProfileFormState): UpdateProfileMediaPayload {
+  return {
+    avatarUrl: form.avatarUrl.trim() || null,
+    resumePdfUrl: form.resumePdfUrl.trim() || null,
+  };
+}
+
+function toStacksPayload(form: ProfileFormState): UpdateProfileStacksPayload {
+  return {
+    stacks: form.stacks
+      .filter((s) => s.category.trim() && s.name.trim())
+      .map((s, idx) => ({ category: s.category.trim(), name: s.name.trim(), displayOrder: idx })),
   };
 }
 
@@ -104,7 +122,7 @@ export function useAdminProfile() {
   const accessToken = useAuthStore((state) => state.accessToken);
   const [form, setForm] = useState<ProfileFormState>(EMPTY_PROFILE);
   const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+  const [savingSection, setSavingSection] = useState<ProfileSectionKey | null>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isUploadingResume, setIsUploadingResume] = useState(false);
   const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
@@ -141,11 +159,7 @@ export function useAdminProfile() {
     }));
   };
 
-  const updateSocialLink = (
-    index: number,
-    field: "network" | "handle",
-    value: string
-  ) => {
+  const updateSocialLink = (index: number, field: "network" | "handle", value: string) => {
     setForm((prev) => ({
       ...prev,
       socialLinks: prev.socialLinks.map((item, idx) => {
@@ -215,27 +229,70 @@ export function useAdminProfile() {
     }
   };
 
-  const saveProfile = async () => {
-    if (isUploadingAvatar || isUploadingResume) {
+  const runSectionSave = async (
+    section: ProfileSectionKey,
+    successMessage: string,
+    executor: () => Promise<Partial<ProfileFormState>>
+  ) => {
+    if (isUploadingAvatar || isUploadingResume || savingSection !== null) {
       return;
     }
-    setIsSaving(true);
+    setSavingSection(section);
     setFeedback(null);
     try {
-      await upsertAdminProfile(toPayload(form));
+      const patch = await executor();
+      setForm((prev) => ({ ...prev, ...patch }));
       await triggerAdminRevalidation(accessToken);
-      setFeedback({ type: "success", message: ADMIN_CONSTANTS.profile.saveSuccess });
+      setFeedback({ type: "success", message: successMessage });
     } catch {
       setFeedback({ type: "error", message: ADMIN_CONSTANTS.profile.saveError });
     } finally {
-      setIsSaving(false);
+      setSavingSection(null);
     }
   };
+
+  const saveBasicInfo = () =>
+    runSectionSave("basic", ADMIN_CONSTANTS.profile.saveBasicSuccess, async () => {
+      const updated = await updateAdminProfileBasic(toBasicPayload(form));
+      return {
+        fullName: updated.fullName,
+        headline: updated.headline,
+        pitch: updated.pitch,
+        bio: updated.bio,
+        location: textOrEmpty(updated.location),
+        availabilityStatus: updated.availabilityStatus,
+      };
+    });
+
+  const saveChannels = () =>
+    runSectionSave("channels", ADMIN_CONSTANTS.profile.saveChannelsSuccess, async () => {
+      const updated = await updateAdminProfileChannels(toChannelsPayload(form));
+      return {
+        contactEmail: updated.contactEmail,
+        socialLinks: resolveEditableSocialLinks(updated),
+      };
+    });
+
+  const saveMedia = () =>
+    runSectionSave("media", ADMIN_CONSTANTS.profile.saveMediaSuccess, async () => {
+      const updated = await updateAdminProfileMedia(toMediaPayload(form));
+      return {
+        avatarUrl: textOrEmpty(updated.avatarUrl),
+        resumePdfUrl: textOrEmpty(updated.resumePdfUrl),
+      };
+    });
+
+  const saveStacks = () =>
+    runSectionSave("stacks", ADMIN_CONSTANTS.profile.saveStacksSuccess, async () => {
+      const updated = await updateAdminProfileStacks(toStacksPayload(form));
+      return { stacks: updated.stacks ?? [] };
+    });
 
   return {
     form,
     isLoading,
-    isSaving,
+    savingSection,
+    isSaving: savingSection !== null,
     isUploadingAvatar,
     isUploadingResume,
     pendingAvatarFile,
@@ -255,7 +312,10 @@ export function useAdminProfile() {
       await uploadAvatar(editedFile);
     },
     uploadResumePdf,
-    saveProfile,
+    saveBasicInfo,
+    saveChannels,
+    saveMedia,
+    saveStacks,
     dismissFeedback: () => setFeedback(null),
   };
 }

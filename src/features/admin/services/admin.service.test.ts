@@ -12,6 +12,10 @@ import {
   testAdminEmailDelivery,
   triggerAdminRevalidation,
   updateAdminAccountPassword,
+  updateAdminProfileBasic,
+  updateAdminProfileChannels,
+  updateAdminProfileMedia,
+  updateAdminProfileStacks,
   updateAdminSettings,
 } from "./admin.service";
 
@@ -64,6 +68,20 @@ describe("admin.service", () => {
     await fetchAdminProjects();
     await deleteAdminProject("p-1");
     await fetchAdminProfile();
+    await updateAdminProfileBasic({
+      fullName: "Rodrigo",
+      headline: "Dev",
+      pitch: "Pitch",
+      bio: "Bio",
+      location: "RS",
+      availabilityStatus: "OPEN_TO_WORK",
+    });
+    await updateAdminProfileChannels({
+      contactEmail: "rtgranada@gmail.com",
+      socialLinks: [{ network: "GITHUB", handle: "rodrigotgranada", displayOrder: 0 }],
+    });
+    await updateAdminProfileMedia({ avatarUrl: "/public/media/a.png", resumePdfUrl: null });
+    await updateAdminProfileStacks({ stacks: [] });
     await fetchAdminExperiences();
     await deleteAdminExperience("e-1");
     await fetchAdminMessages(0, 10);
@@ -76,6 +94,10 @@ describe("admin.service", () => {
     expect(mockedGet).toHaveBeenCalledWith("/admin/projects");
     expect(mockedDelete).toHaveBeenCalledWith("/admin/projects/p-1");
     expect(mockedGet).toHaveBeenCalledWith("/admin/profile");
+    expect(mockedPatch).toHaveBeenCalledWith("/admin/profile/basic", expect.any(Object));
+    expect(mockedPatch).toHaveBeenCalledWith("/admin/profile/channels", expect.any(Object));
+    expect(mockedPatch).toHaveBeenCalledWith("/admin/profile/media", expect.any(Object));
+    expect(mockedPatch).toHaveBeenCalledWith("/admin/profile/stacks", expect.any(Object));
     expect(mockedGet).toHaveBeenCalledWith("/admin/experiences");
     expect(mockedDelete).toHaveBeenCalledWith("/admin/experiences/e-1");
     expect(mockedGet).toHaveBeenCalledWith("/admin/contacts", { params: { page: 0, size: 10 } });

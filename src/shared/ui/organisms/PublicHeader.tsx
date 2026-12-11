@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/shared/ui/atoms/Button";
@@ -12,8 +13,17 @@ export interface PublicHeaderProps {
   currentPath?: string;
 }
 
+function isRouteActive(activePath: string, targetHref: string): boolean {
+  if (targetHref === "/") {
+    return activePath === "/";
+  }
+  return activePath === targetHref || activePath.startsWith(`${targetHref}/`);
+}
+
 export function PublicHeader({ currentPath = "/" }: PublicHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const activePath = pathname || currentPath;
 
   return (
     <LayoutContainer as="header" layout="surface" padding="sm">
@@ -27,16 +37,20 @@ export function PublicHeader({ currentPath = "/" }: PublicHeaderProps) {
             as="nav"
             layout="row"
             align="center"
-            gap="md"
+            gap="xs"
             visibility="desktop-only"
             ariaLabel="Navegacao principal"
           >
             {PUBLIC_HEADER_CONSTANTS.links.map((item) => (
-              <NavLink key={item.href} href={item.href} active={currentPath === item.href}>
+              <NavLink key={item.href} href={item.href} active={isRouteActive(activePath, item.href)}>
                 {item.label}
               </NavLink>
             ))}
-            <NavLink href={PUBLIC_HEADER_CONSTANTS.adminHref} variant="button-secondary">
+            <NavLink
+              href={PUBLIC_HEADER_CONSTANTS.adminHref}
+              variant="button-secondary"
+              active={isRouteActive(activePath, PUBLIC_HEADER_CONSTANTS.adminHref)}
+            >
               {PUBLIC_HEADER_CONSTANTS.adminLabel}
             </NavLink>
             <ThemeToggle />
@@ -73,12 +87,16 @@ export function PublicHeader({ currentPath = "/" }: PublicHeaderProps) {
                 key={item.href}
                 href={item.href}
                 variant="sidebar"
-                active={currentPath === item.href}
+                active={isRouteActive(activePath, item.href)}
               >
                 {item.label}
               </NavLink>
             ))}
-            <NavLink href={PUBLIC_HEADER_CONSTANTS.adminHref} variant="button-secondary">
+            <NavLink
+              href={PUBLIC_HEADER_CONSTANTS.adminHref}
+              variant="button-secondary"
+              active={isRouteActive(activePath, PUBLIC_HEADER_CONSTANTS.adminHref)}
+            >
               {PUBLIC_HEADER_CONSTANTS.adminLabel}
             </NavLink>
           </LayoutContainer>

@@ -4,6 +4,7 @@ import React from "react";
 import { Plus, Save } from "lucide-react";
 import type { AvailabilityStatus } from "@/shared/types";
 import {
+  Badge,
   Button,
   FileTriggerButton,
   Input,
@@ -14,6 +15,11 @@ import {
   Title,
 } from "@/shared/ui/atoms";
 import { FormField, ImageEditorModal, LoadingState, SafeImage, Toast } from "@/shared/ui/molecules";
+import {
+  getSocialNetworkMeta,
+  previewSocialUrl,
+  SOCIAL_NETWORK_OPTIONS,
+} from "@/shared/utils/social-links";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import { useAdminProfile, type ProfileFormState } from "../hooks/useAdminProfile";
 import { AdminPasswordCard } from "./AdminPasswordCard";
@@ -60,88 +66,105 @@ function ProfileBasicSection({
 
 function ProfileSocialLinksSection({
   form,
-  onUpdate,
+  onUpdateField,
+  onAddSocial,
+  onUpdateSocial,
+  onRemoveSocial,
 }: {
   form: ProfileFormState;
-  onUpdate: <K extends keyof ProfileFormState>(key: K, value: ProfileFormState[K]) => void;
+  onUpdateField: <K extends keyof ProfileFormState>(key: K, value: ProfileFormState[K]) => void;
+  onAddSocial: () => void;
+  onUpdateSocial: (index: number, field: "network" | "handle", value: string) => void;
+  onRemoveSocial: (index: number) => void;
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
-      <LayoutContainer layout="stack" gap="xs">
-        <Title as="h3" size="md">
-          {ADMIN_CONSTANTS.profile.fields.socialTitle}
-        </Title>
-        <Text size="xs" tone="secondary">
-          {ADMIN_CONSTANTS.profile.fields.socialSubtitle}
-        </Text>
+      <LayoutContainer layout="row-wrap" align="center" justify="between" gap="sm">
+        <LayoutContainer layout="stack" gap="xs">
+          <Title as="h3" size="md">
+            {ADMIN_CONSTANTS.profile.fields.socialTitle}
+          </Title>
+          <Text size="xs" tone="secondary">
+            {ADMIN_CONSTANTS.profile.fields.socialSubtitle}
+          </Text>
+        </LayoutContainer>
+        <Button variant="secondary" size="sm" leftIcon={<Plus size={14} />} onClick={onAddSocial}>
+          {ADMIN_CONSTANTS.profile.fields.addSocialButton}
+        </Button>
       </LayoutContainer>
 
-      <LayoutContainer layout="grid-2" gap="md">
-        <FormField
-          label={ADMIN_CONSTANTS.profile.fields.contactEmail}
-          htmlFor="profile-contact-email"
-          required
-        >
-          <Input
-            id="profile-contact-email"
-            type="email"
-            value={form.contactEmail}
-            onChange={(e) => onUpdate("contactEmail", e.target.value)}
-          />
-        </FormField>
-        <FormField
-          label={ADMIN_CONSTANTS.profile.fields.whatsappUrl}
-          htmlFor="profile-whatsapp-url"
-        >
-          <Input
-            id="profile-whatsapp-url"
-            placeholder={ADMIN_CONSTANTS.profile.fields.whatsappPlaceholder}
-            value={form.whatsappUrl}
-            onChange={(e) => onUpdate("whatsappUrl", e.target.value)}
-          />
-        </FormField>
-        <FormField
-          label={ADMIN_CONSTANTS.profile.fields.linkedinUrl}
-          htmlFor="profile-linkedin-url"
-        >
-          <Input
-            id="profile-linkedin-url"
-            placeholder={ADMIN_CONSTANTS.profile.fields.linkedinPlaceholder}
-            value={form.linkedinUrl}
-            onChange={(e) => onUpdate("linkedinUrl", e.target.value)}
-          />
-        </FormField>
-        <FormField label={ADMIN_CONSTANTS.profile.fields.githubUrl} htmlFor="profile-github-url">
-          <Input
-            id="profile-github-url"
-            placeholder={ADMIN_CONSTANTS.profile.fields.githubPlaceholder}
-            value={form.githubUrl}
-            onChange={(e) => onUpdate("githubUrl", e.target.value)}
-          />
-        </FormField>
-        <FormField
-          label={ADMIN_CONSTANTS.profile.fields.instagramUrl}
-          htmlFor="profile-instagram-url"
-        >
-          <Input
-            id="profile-instagram-url"
-            placeholder={ADMIN_CONSTANTS.profile.fields.instagramPlaceholder}
-            value={form.instagramUrl}
-            onChange={(e) => onUpdate("instagramUrl", e.target.value)}
-          />
-        </FormField>
-        <FormField
-          label={ADMIN_CONSTANTS.profile.fields.twitterUrl}
-          htmlFor="profile-twitter-url"
-        >
-          <Input
-            id="profile-twitter-url"
-            placeholder={ADMIN_CONSTANTS.profile.fields.twitterPlaceholder}
-            value={form.twitterUrl}
-            onChange={(e) => onUpdate("twitterUrl", e.target.value)}
-          />
-        </FormField>
-      </LayoutContainer>
+      <FormField
+        label={ADMIN_CONSTANTS.profile.fields.contactEmail}
+        htmlFor="profile-contact-email"
+        required
+      >
+        <Input
+          id="profile-contact-email"
+          type="email"
+          value={form.contactEmail}
+          onChange={(e) => onUpdateField("contactEmail", e.target.value)}
+        />
+      </FormField>
+
+      {form.socialLinks.length === 0 ? (
+        <Text size="xs" tone="secondary">
+          {ADMIN_CONSTANTS.profile.fields.emptySocialHint}
+        </Text>
+      ) : null}
+
+      {form.socialLinks.map((item, idx) => {
+        const meta = getSocialNetworkMeta(item.network);
+        const resolvedPreview = previewSocialUrl(item.network, item.handle);
+        return (
+          <LayoutContainer key={`social-${idx}`} layout="surface" padding="sm" gap="sm">
+            <LayoutContainer layout="grid-2" gap="sm">
+              <FormField
+                label={ADMIN_CONSTANTS.profile.fields.socialNetworkLabel}
+                htmlFor={`social-network-${idx}`}
+              >
+                <Select
+                  id={`social-network-${idx}`}
+                  options={SOCIAL_NETWORK_OPTIONS.map((opt) => ({
+                    value: opt.value,
+                    label: opt.label,
+                  }))}
+                  value={item.network}
+                  onChange={(e) => onUpdateSocial(idx, "network", e.target.value)}
+                />
+              </FormField>
+
+              <FormField
+                label={ADMIN_CONSTANTS.profile.fields.socialHandleLabel}
+                htmlFor={`social-handle-${idx}`}
+              >
+                <Input
+                  id={`social-handle-${idx}`}
+                  placeholder={meta.placeholder}
+                  value={item.handle}
+                  onChange={(e) => onUpdateSocial(idx, "handle", e.target.value)}
+                />
+              </FormField>
+            </LayoutContainer>
+
+            <LayoutContainer layout="row-wrap" align="center" justify="between" gap="xs">
+              <LayoutContainer layout="row-wrap" align="center" gap="xs">
+                <Text as="span" size="xs" tone="secondary">
+                  {ADMIN_CONSTANTS.profile.fields.socialDomainPrefixLabel}
+                </Text>
+                <Badge tone="neutral">{meta.baseUrl}</Badge>
+                {resolvedPreview ? (
+                  <Text as="span" size="xs" tone="primary">
+                    {`${ADMIN_CONSTANTS.profile.fields.socialPreviewLabel} ${resolvedPreview}`}
+                  </Text>
+                ) : null}
+              </LayoutContainer>
+              <Button variant="danger" size="sm" onClick={() => onRemoveSocial(idx)}>
+                {ADMIN_CONSTANTS.profile.fields.removeSocialButton}
+              </Button>
+            </LayoutContainer>
+          </LayoutContainer>
+        );
+      })}
     </LayoutContainer>
   );
 }
@@ -258,7 +281,13 @@ export function GestaoProfilePage() {
       ) : (
         <LayoutContainer layout="stack" gap="md">
           <ProfileBasicSection form={vm.form} onUpdate={vm.updateField} />
-          <ProfileSocialLinksSection form={vm.form} onUpdate={vm.updateField} />
+          <ProfileSocialLinksSection
+            form={vm.form}
+            onUpdateField={vm.updateField}
+            onAddSocial={vm.addSocialLink}
+            onUpdateSocial={vm.updateSocialLink}
+            onRemoveSocial={vm.removeSocialLink}
+          />
           <ProfileMediaSection
             form={vm.form}
             isUploadingAvatar={vm.isUploadingAvatar}

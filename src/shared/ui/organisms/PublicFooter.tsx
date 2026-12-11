@@ -3,6 +3,7 @@ import type { PublicProfile } from "@/shared/types";
 import { ExternalLink } from "@/shared/ui/atoms/ExternalLink";
 import { LayoutContainer } from "@/shared/ui/atoms/LayoutContainer";
 import { Text } from "@/shared/ui/atoms/Text";
+import { resolveProfileSocialLinks } from "@/shared/utils/social-links";
 import { PUBLIC_FOOTER_CONSTANTS } from "./PublicFooter.constants";
 
 export interface PublicFooterProps {
@@ -10,26 +11,23 @@ export interface PublicFooterProps {
   profile?: PublicProfile | null;
 }
 
-function buildSocialLinks(profile: PublicProfile | null | undefined) {
+function buildFooterLinks(profile: PublicProfile | null | undefined) {
   if (!profile) {
     return [];
   }
+  const socialLinks = resolveProfileSocialLinks(profile);
   const emailHref = profile.contactEmail?.trim() ? `mailto:${profile.contactEmail.trim()}` : null;
-  return [
-    { label: PUBLIC_FOOTER_CONSTANTS.channels.github, href: profile.githubUrl },
-    { label: PUBLIC_FOOTER_CONSTANTS.channels.linkedin, href: profile.linkedinUrl },
-    { label: PUBLIC_FOOTER_CONSTANTS.channels.whatsapp, href: profile.whatsappUrl },
-    { label: PUBLIC_FOOTER_CONSTANTS.channels.instagram, href: profile.instagramUrl },
-    { label: PUBLIC_FOOTER_CONSTANTS.channels.twitter, href: profile.twitterUrl },
-    { label: PUBLIC_FOOTER_CONSTANTS.channels.email, href: emailHref },
-  ].filter((item) => Boolean(item.href && item.href.trim()));
+  if (!emailHref) {
+    return socialLinks;
+  }
+  return [...socialLinks, { label: PUBLIC_FOOTER_CONSTANTS.channels.email, href: emailHref }];
 }
 
 export function PublicFooter({
   year = new Date().getFullYear(),
   profile,
 }: PublicFooterProps) {
-  const socialLinks = buildSocialLinks(profile);
+  const footerLinks = buildFooterLinks(profile);
 
   return (
     <LayoutContainer as="footer" layout="surface" padding="md">
@@ -39,7 +37,7 @@ export function PublicFooter({
             © {year} {PUBLIC_FOOTER_CONSTANTS.rightsPrefix}
           </Text>
 
-          {socialLinks.length > 0 ? (
+          {footerLinks.length > 0 ? (
             <LayoutContainer
               as="nav"
               layout="row-wrap"
@@ -47,8 +45,8 @@ export function PublicFooter({
               gap="xs"
               ariaLabel={PUBLIC_FOOTER_CONSTANTS.socialNavAriaLabel}
             >
-              {socialLinks.map((link) => (
-                <ExternalLink key={link.label} href={link.href} variant="ghost" size="sm">
+              {footerLinks.map((link) => (
+                <ExternalLink key={`${link.label}-${link.href}`} href={link.href} variant="ghost" size="sm">
                   {link.label}
                 </ExternalLink>
               ))}

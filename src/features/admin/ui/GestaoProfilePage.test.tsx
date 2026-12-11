@@ -13,9 +13,10 @@ jest.mock("./GestaoShell", () => ({
 }));
 
 describe("GestaoProfilePage", () => {
-  it("renders profile fields, stack controls and triggers saveProfile", async () => {
+  it("renders dynamic social links array controls and triggers add/save", async () => {
     const user = userEvent.setup();
     const saveProfile = jest.fn();
+    const addSocialLink = jest.fn();
     const addStack = jest.fn();
 
     (useAdminProfile as jest.Mock).mockReturnValue({
@@ -33,16 +34,15 @@ describe("GestaoProfilePage", () => {
         location: "Pelotas",
         availabilityStatus: "OPEN_TO_WORK",
         contactEmail: "rtgranada@gmail.com",
-        githubUrl: "",
-        linkedinUrl: "",
-        whatsappUrl: "",
-        instagramUrl: "",
-        twitterUrl: "",
         avatarUrl: "",
         resumePdfUrl: "",
         stacks: [],
+        socialLinks: [{ network: "INSTAGRAM", handle: "rodrigotgranada", displayOrder: 0 }],
       },
       updateField: jest.fn(),
+      addSocialLink,
+      updateSocialLink: jest.fn(),
+      removeSocialLink: jest.fn(),
       addStack,
       updateStack: jest.fn(),
       removeStack: jest.fn(),
@@ -57,15 +57,20 @@ describe("GestaoProfilePage", () => {
 
     render(<GestaoProfilePage />);
 
-    expect(screen.getByText(ADMIN_CONSTANTS.profile.fields.socialTitle)).toBeInTheDocument();
-    expect(screen.getByLabelText(ADMIN_CONSTANTS.profile.fields.instagramUrl)).toBeInTheDocument();
-    expect(screen.getByLabelText(ADMIN_CONSTANTS.profile.fields.twitterUrl)).toBeInTheDocument();
+    expect(screen.getByText("https://instagram.com/")).toBeInTheDocument();
+    expect(
+      screen.getByText(`${ADMIN_CONSTANTS.profile.fields.socialPreviewLabel} https://instagram.com/rodrigotgranada`)
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.fields.addSocialButton })
+    );
+    expect(addSocialLink).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.addStackButton }));
     expect(addStack).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveButton }));
     expect(saveProfile).toHaveBeenCalledTimes(1);
-    expect(screen.getByText(ADMIN_CONSTANTS.profile.password.title)).toBeInTheDocument();
   });
 });

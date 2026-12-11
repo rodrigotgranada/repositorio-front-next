@@ -4,6 +4,7 @@ import type { PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { ExternalLink, LayoutContainer } from "@/shared/ui/atoms";
 import { SectionHeader } from "@/shared/ui/molecules";
 import { PublicPageShell } from "@/shared/ui/organisms";
+import { resolveProfileSocialLinks } from "@/shared/utils/social-links";
 import { CONTACT_CONSTANTS } from "../constants/contact.constants";
 import { ContactFormView } from "./ContactFormView";
 
@@ -16,6 +17,7 @@ function ContactChannelsCard({ profile }: { profile: PublicProfile | null }) {
   if (!profile) {
     return null;
   }
+  const socialLinks = resolveProfileSocialLinks(profile);
 
   return (
     <LayoutContainer as="section" layout="card" padding="lg" gap="md" ariaLabel={CONTACT_CONSTANTS.channelsTitle}>
@@ -34,46 +36,17 @@ function ContactChannelsCard({ profile }: { profile: PublicProfile | null }) {
             {CONTACT_CONSTANTS.emailLabel}
           </ExternalLink>
         ) : null}
-        <ExternalLink
-          href={profile.linkedinUrl}
-          variant="secondary"
-          size="sm"
-          rightIcon={<ExternalIcon size={14} />}
-        >
-          {CONTACT_CONSTANTS.linkedinLabel}
-        </ExternalLink>
-        <ExternalLink
-          href={profile.githubUrl}
-          variant="secondary"
-          size="sm"
-          rightIcon={<ExternalIcon size={14} />}
-        >
-          {CONTACT_CONSTANTS.githubLabel}
-        </ExternalLink>
-        <ExternalLink
-          href={profile.whatsappUrl}
-          variant="secondary"
-          size="sm"
-          rightIcon={<ExternalIcon size={14} />}
-        >
-          {CONTACT_CONSTANTS.whatsappLabel}
-        </ExternalLink>
-        <ExternalLink
-          href={profile.instagramUrl}
-          variant="secondary"
-          size="sm"
-          rightIcon={<ExternalIcon size={14} />}
-        >
-          {CONTACT_CONSTANTS.instagramLabel}
-        </ExternalLink>
-        <ExternalLink
-          href={profile.twitterUrl}
-          variant="secondary"
-          size="sm"
-          rightIcon={<ExternalIcon size={14} />}
-        >
-          {CONTACT_CONSTANTS.twitterLabel}
-        </ExternalLink>
+        {socialLinks.map((item) => (
+          <ExternalLink
+            key={`${item.label}-${item.href}`}
+            href={item.href}
+            variant="secondary"
+            size="sm"
+            rightIcon={<ExternalIcon size={14} />}
+          >
+            {item.label}
+          </ExternalLink>
+        ))}
       </LayoutContainer>
     </LayoutContainer>
   );

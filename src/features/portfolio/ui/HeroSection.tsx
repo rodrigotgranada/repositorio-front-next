@@ -3,6 +3,7 @@ import { ArrowRight, Download, ExternalLink as ExternalIcon, MapPin } from "luci
 import type { PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { Badge, ExternalLink, LayoutContainer, NavLink, Text, Title } from "@/shared/ui/atoms";
 import { SafeImage } from "@/shared/ui/molecules";
+import { resolveProfileSocialLinks } from "@/shared/utils/social-links";
 import { PORTFOLIO_CONSTANTS } from "../constants/portfolio.constants";
 
 export interface HeroSectionProps {
@@ -14,6 +15,7 @@ function HeroSocialLinks({ profile }: { profile: PublicProfile | null }) {
   if (!profile) {
     return null;
   }
+  const socialLinks = resolveProfileSocialLinks(profile);
 
   return (
     <LayoutContainer layout="row-wrap" align="center" gap="xs">
@@ -26,46 +28,17 @@ function HeroSocialLinks({ profile }: { profile: PublicProfile | null }) {
       >
         {PORTFOLIO_CONSTANTS.resumeLabel}
       </ExternalLink>
-      <ExternalLink
-        href={profile.githubUrl}
-        variant="ghost"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {PORTFOLIO_CONSTANTS.githubLabel}
-      </ExternalLink>
-      <ExternalLink
-        href={profile.linkedinUrl}
-        variant="ghost"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {PORTFOLIO_CONSTANTS.linkedinLabel}
-      </ExternalLink>
-      <ExternalLink
-        href={profile.whatsappUrl}
-        variant="ghost"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {PORTFOLIO_CONSTANTS.whatsappLabel}
-      </ExternalLink>
-      <ExternalLink
-        href={profile.instagramUrl}
-        variant="ghost"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {PORTFOLIO_CONSTANTS.instagramLabel}
-      </ExternalLink>
-      <ExternalLink
-        href={profile.twitterUrl}
-        variant="ghost"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {PORTFOLIO_CONSTANTS.twitterLabel}
-      </ExternalLink>
+      {socialLinks.map((item) => (
+        <ExternalLink
+          key={`${item.label}-${item.href}`}
+          href={item.href}
+          variant="ghost"
+          size="sm"
+          rightIcon={<ExternalIcon size={14} />}
+        >
+          {item.label}
+        </ExternalLink>
+      ))}
     </LayoutContainer>
   );
 }

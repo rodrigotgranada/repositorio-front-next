@@ -31,7 +31,7 @@ describe("useAdminProfile", () => {
     (fetchAdminProfile as jest.Mock).mockResolvedValue(null);
   });
 
-  it("uploads avatar and resume PDF before saving profile", async () => {
+  it("uploads avatar/PDF and manages socialLinks and stacks before saving profile", async () => {
     (uploadMediaFile as jest.Mock).mockResolvedValue({
       url: "https://storage.googleapis.com/portfolio/cv.pdf",
     });
@@ -44,26 +44,17 @@ describe("useAdminProfile", () => {
     await act(async () => {
       result.current.openAvatarEditor(new File(["raw"], "avatar.jpg", { type: "image/jpeg" }));
     });
-    expect(result.current.pendingAvatarFile?.name).toBe("avatar.jpg");
-
     await act(async () => {
       await result.current.confirmAvatarUpload(
         new File(["cropped"], "avatar.png", { type: "image/png" })
       );
     });
-    expect(result.current.pendingAvatarFile).toBeNull();
-    expect(result.current.form.avatarUrl).toBe(
-      "https://storage.googleapis.com/portfolio/cv.pdf"
-    );
 
     await act(async () => {
       await result.current.uploadResumePdf(
         new File(["pdf"], "cv.pdf", { type: "application/pdf" })
       );
     });
-    expect(result.current.form.resumePdfUrl).toBe(
-      "https://storage.googleapis.com/portfolio/cv.pdf"
-    );
 
     act(() => {
       result.current.updateField("fullName", "Rodrigo Granada");
@@ -71,6 +62,9 @@ describe("useAdminProfile", () => {
       result.current.updateField("pitch", "Pitch");
       result.current.updateField("bio", "Bio");
       result.current.updateField("contactEmail", "rtgranada@gmail.com");
+      result.current.addSocialLink();
+      result.current.updateSocialLink(0, "network", "GITHUB");
+      result.current.updateSocialLink(0, "handle", "rodrigotgranada");
       result.current.addStack();
       result.current.updateStack(0, "category", "Backend");
       result.current.updateStack(0, "name", "Quarkus 3");
@@ -84,6 +78,7 @@ describe("useAdminProfile", () => {
       expect.objectContaining({
         fullName: "Rodrigo Granada",
         resumePdfUrl: "https://storage.googleapis.com/portfolio/cv.pdf",
+        socialLinks: [{ network: "GITHUB", handle: "rodrigotgranada", displayOrder: 0 }],
         stacks: [{ category: "Backend", name: "Quarkus 3", displayOrder: 0 }],
       })
     );

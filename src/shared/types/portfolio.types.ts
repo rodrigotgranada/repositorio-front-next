@@ -8,6 +8,23 @@ export type ExperienceType = "WORK" | "EDUCATION" | "CERTIFICATION";
 
 export type ProjectStatus = "IN_PRODUCTION" | "IN_DEVELOPMENT" | "ARCHIVED";
 
+export type SocialNetwork =
+  | "GITHUB"
+  | "LINKEDIN"
+  | "WHATSAPP"
+  | "INSTAGRAM"
+  | "TWITTER"
+  | "YOUTUBE"
+  | "WEBSITE";
+
+export interface ProfileSocialLink {
+  network: SocialNetwork;
+  label?: string;
+  handle: string;
+  url?: string;
+  displayOrder: number;
+}
+
 export interface PublicSiteConfig {
   projectsEnabled: boolean;
   aboutEnabled: boolean;
@@ -47,6 +64,7 @@ export interface PublicProfile {
   avatarUrl: string | null;
   resumePdfUrl: string | null;
   stacks: ProfileStackItem[];
+  socialLinks?: ProfileSocialLink[];
   updatedAt: string;
 }
 
@@ -95,6 +113,7 @@ export interface UpsertProfilePayload {
   avatarUrl: string | null;
   resumePdfUrl: string | null;
   stacks: ProfileStackItem[];
+  socialLinks: ProfileSocialLink[];
 }
 
 export interface UpsertProjectPayload {

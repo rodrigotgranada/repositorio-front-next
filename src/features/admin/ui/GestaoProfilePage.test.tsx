@@ -38,8 +38,8 @@ describe("GestaoProfilePage", () => {
         location: "Pelotas",
         availabilityStatus: "OPEN_TO_WORK",
         contactEmail: "rtgranada@gmail.com",
-        avatarUrl: "",
-        resumePdfUrl: "",
+        avatarUrl: "/public/media/avatar.png",
+        resumePdfUrl: "/public/media/curriculo.pdf",
         stacks: [],
         socialLinks: [{ network: "INSTAGRAM", handle: "rodrigotgranada", displayOrder: 0 }],
       },
@@ -63,6 +63,11 @@ describe("GestaoProfilePage", () => {
     });
 
     render(<GestaoProfilePage />);
+
+    expect(screen.getByText(ADMIN_CONSTANTS.profile.fields.avatarPreviewTitle)).toBeInTheDocument();
+    expect(
+      screen.getByTitle(ADMIN_CONSTANTS.profile.fields.resumePreviewTitle)
+    ).toBeInTheDocument();
 
     expect(screen.getByText("https://instagram.com/")).toBeInTheDocument();
     const previewLink = screen.getByRole("link", {

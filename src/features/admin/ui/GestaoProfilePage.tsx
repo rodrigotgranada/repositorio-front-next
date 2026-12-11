@@ -9,12 +9,14 @@ import {
   FileTriggerButton,
   Input,
   LayoutContainer,
+  PdfPreview,
   Select,
   Text,
   Textarea,
   Title,
 } from "@/shared/ui/atoms";
 import { FormField, ImageEditorModal, LoadingState, SafeImage, Toast } from "@/shared/ui/molecules";
+import { resolveMediaSrc } from "@/shared/utils/sanitize";
 import {
   getSocialNetworkMeta,
   previewSocialUrl,
@@ -255,6 +257,40 @@ function ProfileSocialLinksSection({
   );
 }
 
+function MediaPreviewCard({
+  title,
+  rawUrl,
+  children,
+}: {
+  title: string;
+  rawUrl: string;
+  children: React.ReactNode;
+}) {
+  const resolvedUrl = resolveMediaSrc(rawUrl);
+  if (!resolvedUrl) {
+    return null;
+  }
+
+  return (
+    <LayoutContainer layout="surface" padding="sm" gap="xs">
+      <LayoutContainer layout="row" align="center" justify="between" gap="xs">
+        <Text as="span" size="xs" weight="medium" tone="secondary">
+          {title}
+        </Text>
+        <ExternalLink
+          href={resolvedUrl}
+          variant="inline"
+          size="sm"
+          rightIcon={<ExternalLinkIcon size={12} />}
+        >
+          {ADMIN_CONSTANTS.profile.fields.openMediaLink}
+        </ExternalLink>
+      </LayoutContainer>
+      {children}
+    </LayoutContainer>
+  );
+}
+
 function ProfileMediaSection({
   form,
   isUploadingAvatar,
@@ -299,9 +335,12 @@ function ProfileMediaSection({
             disabled={isUploadingAvatar}
             onFileSelected={onUploadAvatar}
           />
-          {form.avatarUrl ? (
-            <SafeImage src={form.avatarUrl} alt={form.fullName || "Avatar"} width={120} height={120} />
-          ) : null}
+          <MediaPreviewCard
+            title={ADMIN_CONSTANTS.profile.fields.avatarPreviewTitle}
+            rawUrl={form.avatarUrl}
+          >
+            <SafeImage src={form.avatarUrl} alt={form.fullName || "Avatar"} width={140} height={140} />
+          </MediaPreviewCard>
         </LayoutContainer>
 
         <LayoutContainer layout="stack" gap="xs">
@@ -315,6 +354,15 @@ function ProfileMediaSection({
             disabled={isUploadingResume}
             onFileSelected={onUploadResume}
           />
+          <MediaPreviewCard
+            title={ADMIN_CONSTANTS.profile.fields.resumePreviewTitle}
+            rawUrl={form.resumePdfUrl}
+          >
+            <PdfPreview
+              src={form.resumePdfUrl}
+              title={ADMIN_CONSTANTS.profile.fields.resumePreviewTitle}
+            />
+          </MediaPreviewCard>
         </LayoutContainer>
       </LayoutContainer>
 

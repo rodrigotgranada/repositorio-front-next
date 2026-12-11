@@ -1,4 +1,4 @@
-import { isBlobUrl, isValidSafeUrl, resolveMediaSrc } from "./sanitize";
+import { isBlobUrl, isLocalMediaUrl, isValidSafeUrl, resolveMediaSrc } from "./sanitize";
 
 describe("sanitize utils", () => {
   it("detects temporary blob URLs", () => {
@@ -25,5 +25,13 @@ describe("sanitize utils", () => {
     );
     expect(resolveMediaSrc("blob:http://localhost/abc")).toBeNull();
     expect(resolveMediaSrc("mailto:contato@rodrigo.dev")).toBeNull();
+  });
+
+  it("identifies local and dynamic backend media URLs for unoptimized preview", () => {
+    expect(isLocalMediaUrl("http://localhost:8080/public/media/a.png")).toBe(true);
+    expect(isLocalMediaUrl("http://127.0.0.1:8080/file.png")).toBe(true);
+    expect(isLocalMediaUrl("https://api.prod.com/public/media/a.png")).toBe(true);
+    expect(isLocalMediaUrl("https://storage.googleapis.com/bucket/avatar.png")).toBe(false);
+    expect(isLocalMediaUrl(null)).toBe(false);
   });
 });

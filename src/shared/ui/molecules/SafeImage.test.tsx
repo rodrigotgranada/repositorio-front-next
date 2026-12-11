@@ -12,12 +12,18 @@ describe("SafeImage", () => {
     expect(screen.getByText("Bloqueada")).toBeInTheDocument();
   });
 
-  it("renders image and falls back cleanly on load error", () => {
-    render(<SafeImage src="https://cdn.example.com/cover.png" alt="Capa do projeto" />);
+  it("renders image, falls back cleanly on load error, and retries when src changes", () => {
+    const { rerender } = render(
+      <SafeImage src="https://cdn.example.com/cover.png" alt="Capa do projeto" />
+    );
     const img = screen.getByAltText("Capa do projeto");
     expect(img).toBeInTheDocument();
 
     fireEvent.error(img);
     expect(screen.getByText("Imagem indisponivel")).toBeInTheDocument();
+
+    rerender(<SafeImage src="/public/media/nova-imagem.png" alt="Capa do projeto" />);
+    const updatedImg = screen.getByAltText("Capa do projeto");
+    expect(updatedImg).toBeInTheDocument();
   });
 });

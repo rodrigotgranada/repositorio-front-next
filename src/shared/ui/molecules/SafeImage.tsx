@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { ImageOff } from "lucide-react";
 import { LayoutContainer } from "@/shared/ui/atoms/LayoutContainer";
 import { Text } from "@/shared/ui/atoms/Text";
-import { resolveMediaSrc } from "@/shared/utils/sanitize";
+import { isLocalMediaUrl, resolveMediaSrc } from "@/shared/utils/sanitize";
 
 export interface SafeImageProps {
   src: string | null | undefined;
@@ -24,8 +24,9 @@ export function SafeImage({
   fallbackText = "Imagem indisponivel",
   priority = false,
 }: SafeImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const resolvedSrc = resolveMediaSrc(src);
+  const hasError = Boolean(resolvedSrc && failedSrc === resolvedSrc);
 
   if (!resolvedSrc || hasError) {
     return (
@@ -47,7 +48,8 @@ export function SafeImage({
       width={width}
       height={height}
       priority={priority}
-      onError={() => setHasError(true)}
+      unoptimized={isLocalMediaUrl(resolvedSrc)}
+      onError={() => setFailedSrc(resolvedSrc)}
     />
   );
 }

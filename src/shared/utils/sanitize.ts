@@ -27,6 +27,18 @@ export function isValidSafeUrl(url: string | null | undefined): boolean {
   }
 }
 
+export function isLocalMediaUrl(url: string | null | undefined): boolean {
+  if (!url) {
+    return false;
+  }
+  const normalized = url.trim().toLowerCase();
+  return (
+    normalized.startsWith("http://localhost") ||
+    normalized.startsWith("http://127.0.0.1") ||
+    normalized.includes("/public/media/")
+  );
+}
+
 export function resolveMediaSrc(url: string | null | undefined, apiBaseUrl?: string): string | null {
   if (!isValidSafeUrl(url)) {
     return null;

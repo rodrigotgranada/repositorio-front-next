@@ -3,7 +3,7 @@
 import React from "react";
 import { Spinner } from "./Spinner";
 
-export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "danger" | "danger-ghost" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps {
@@ -27,6 +27,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-surface text-text-primary border border-border-subtle hover:bg-surface-elevated",
   danger:
     "bg-danger text-white hover:opacity-90 border border-transparent shadow-sm",
+  "danger-ghost":
+    "bg-transparent text-text-secondary hover:bg-danger/10 hover:text-danger border border-transparent",
   ghost:
     "bg-transparent text-text-primary hover:bg-surface-elevated border border-transparent",
 };

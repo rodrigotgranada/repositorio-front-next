@@ -30,4 +30,15 @@ describe("Button", () => {
     await user.click(btn);
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it("supports danger-ghost icon-only variant for subtle row actions", async () => {
+    const user = userEvent.setup();
+    const onClick = jest.fn();
+    render(<Button variant="danger-ghost" size="sm" iconOnly ariaLabel="Remover item" onClick={onClick} />);
+
+    const btn = screen.getByRole("button", { name: "Remover item" });
+    expect(btn.className).toContain("hover:text-danger");
+    await user.click(btn);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
 });

@@ -13,4 +13,14 @@ describe("Input", () => {
     await user.type(input, "dev@portfolio.com");
     expect(input).toHaveValue("dev@portfolio.com");
   });
+
+  it("renders attached domain prefix when prefix prop is provided", async () => {
+    const user = userEvent.setup();
+    render(<Input prefix="https://instagram.com/" placeholder="seuusuario" />);
+
+    expect(screen.getByText("https://instagram.com/")).toBeInTheDocument();
+    const input = screen.getByPlaceholderText("seuusuario");
+    await user.type(input, "rtgranada");
+    expect(input).toHaveValue("rtgranada");
+  });
 });

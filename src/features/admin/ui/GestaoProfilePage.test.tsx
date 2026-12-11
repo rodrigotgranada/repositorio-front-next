@@ -58,9 +58,10 @@ describe("GestaoProfilePage", () => {
     render(<GestaoProfilePage />);
 
     expect(screen.getByText("https://instagram.com/")).toBeInTheDocument();
-    expect(
-      screen.getByText(`${ADMIN_CONSTANTS.profile.fields.socialPreviewLabel} https://instagram.com/rodrigotgranada`)
-    ).toBeInTheDocument();
+    const previewLink = screen.getByRole("link", {
+      name: `${ADMIN_CONSTANTS.profile.fields.openSocialLinkAria}: https://instagram.com/rodrigotgranada`,
+    });
+    expect(previewLink).toHaveAttribute("href", "https://instagram.com/rodrigotgranada");
 
     await user.click(
       screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.fields.addSocialButton })

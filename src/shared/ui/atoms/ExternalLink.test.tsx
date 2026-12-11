@@ -17,4 +17,14 @@ describe("ExternalLink", () => {
     );
     expect(container.firstChild).toBeNull();
   });
+
+  it("supports iconOnly ghost links without wrapping empty text span", () => {
+    render(
+      <ExternalLink href="https://instagram.com/rtgranada" variant="ghost" size="sm" iconOnly ariaLabel="Abrir Instagram" />
+    );
+
+    const link = screen.getByRole("link", { name: "Abrir Instagram" });
+    expect(link).toHaveAttribute("href", "https://instagram.com/rtgranada");
+    expect(link.className).toContain("h-9 w-9");
+  });
 });

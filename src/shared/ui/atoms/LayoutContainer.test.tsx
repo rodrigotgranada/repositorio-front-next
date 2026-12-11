@@ -25,4 +25,17 @@ describe("LayoutContainer", () => {
     expect(hiddenBox).toHaveAttribute("aria-hidden", "true");
     expect(hiddenBox.className).toContain("sr-only");
   });
+
+  it("applies compact-row and divider layout tokens", () => {
+    render(
+      <LayoutContainer layout="divider" ariaLabel="Separador">
+        <LayoutContainer layout="compact-row" ariaLabel="Linha Compacta">
+          <span>Item</span>
+        </LayoutContainer>
+      </LayoutContainer>
+    );
+
+    expect(screen.getByLabelText("Separador").className).toContain("border-t");
+    expect(screen.getByLabelText("Linha Compacta").className).toContain("rounded-xl");
+  });
 });

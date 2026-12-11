@@ -15,6 +15,7 @@ export type LayoutGap = "none" | "xs" | "sm" | "md" | "lg";
 export type LayoutAlign = "stretch" | "start" | "center" | "end";
 export type LayoutJustify = "start" | "center" | "between" | "end";
 export type LayoutPadding = "none" | "sm" | "md" | "lg";
+export type LayoutVisibility = "all" | "mobile-only" | "desktop-only";
 
 export interface LayoutContainerProps {
   children: React.ReactNode;
@@ -24,6 +25,9 @@ export interface LayoutContainerProps {
   align?: LayoutAlign;
   justify?: LayoutJustify;
   padding?: LayoutPadding;
+  visibility?: LayoutVisibility;
+  minScreenHeight?: boolean;
+  grow?: boolean;
   fullWidth?: boolean;
   ariaLabel?: string;
 }
@@ -66,35 +70,40 @@ const PADDING_CLASSES: Record<LayoutPadding, string> = {
   none: "p-0",
   sm: "p-3",
   md: "p-5",
-  lg: "p-8",
+  lg: "p-6 sm:p-8",
 };
+
+const VISIBILITY_CLASSES: Record<LayoutVisibility, string> = {
+  all: "",
+  "mobile-only": "md:hidden",
+  "desktop-only": "hidden md:flex",
+};
+
+function buildContainerClasses(options: Omit<LayoutContainerProps, "children" | "as" | "ariaLabel">): string {
+  return [
+    KIND_CLASSES[options.layout ?? "stack"],
+    GAP_CLASSES[options.gap ?? "sm"],
+    ALIGN_CLASSES[options.align ?? "stretch"],
+    JUSTIFY_CLASSES[options.justify ?? "start"],
+    PADDING_CLASSES[options.padding ?? "none"],
+    VISIBILITY_CLASSES[options.visibility ?? "all"],
+    options.minScreenHeight ? "min-h-screen" : "",
+    options.grow ? "flex-1" : "",
+    options.fullWidth ? "w-full" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 export function LayoutContainer({
   children,
   as = "div",
-  layout = "stack",
-  gap = "sm",
-  align = "stretch",
-  justify = "start",
-  padding = "none",
-  fullWidth = false,
   ariaLabel,
+  ...styleProps
 }: LayoutContainerProps) {
   const Tag = as;
-  const widthClass = fullWidth ? "w-full" : "";
-  const classes = [
-    KIND_CLASSES[layout],
-    GAP_CLASSES[gap],
-    ALIGN_CLASSES[align],
-    JUSTIFY_CLASSES[justify],
-    PADDING_CLASSES[padding],
-    widthClass,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <Tag aria-label={ariaLabel} className={classes}>
+    <Tag aria-label={ariaLabel} className={buildContainerClasses(styleProps)}>
       {children}
     </Tag>
   );

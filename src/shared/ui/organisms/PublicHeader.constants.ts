@@ -3,6 +3,8 @@ export const PUBLIC_HEADER_CONSTANTS = {
   brandHref: "/",
   adminLabel: "Painel Admin",
   adminHref: "/admin",
+  openMenuLabel: "Abrir menu de navegacao",
+  closeMenuLabel: "Fechar menu de navegacao",
   links: [
     { label: "Inicio", href: "/" },
     { label: "Projetos", href: "/projetos" },

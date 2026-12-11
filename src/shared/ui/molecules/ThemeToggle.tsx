@@ -20,11 +20,10 @@ export function ThemeToggle({
     <Button
       variant="ghost"
       size="sm"
+      iconOnly
       ariaLabel={isDark ? lightLabel : darkLabel}
       leftIcon={isDark ? <Sun size={16} /> : <Moon size={16} />}
       onClick={toggleTheme}
-    >
-      {isDark ? "Claro" : "Escuro"}
-    </Button>
+    />
   );
 }

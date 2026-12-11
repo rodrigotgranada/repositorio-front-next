@@ -1,6 +1,7 @@
 export * from "./Badge";
 export * from "./Button";
 export * from "./Drawer";
+export * from "./ExternalLink";
 export * from "./FileTriggerButton";
 export * from "./Input";
 export * from "./LayoutContainer";

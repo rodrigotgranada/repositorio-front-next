@@ -11,7 +11,7 @@ export interface ExternalLinkProps {
   size?: ExternalLinkSize;
   fullWidth?: boolean;
   iconOnly?: boolean;
-  download?: boolean;
+  download?: boolean | string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   ariaLabel?: string;

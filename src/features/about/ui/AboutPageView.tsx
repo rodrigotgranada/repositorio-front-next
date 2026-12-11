@@ -4,6 +4,8 @@ import type { PublicExperience, PublicProfile, PublicSiteConfig } from "@/shared
 import { ExternalLink, LayoutContainer, Text, Title } from "@/shared/ui/atoms";
 import { SafeImage, SectionHeader } from "@/shared/ui/molecules";
 import { ExperienceTimeline, PublicPageShell, TechStackSection } from "@/shared/ui/organisms";
+import { extractMediaFileName, resolveMediaDownloadUrl } from "@/shared/utils/sanitize";
+import { resolveProfileSocialLinks } from "@/shared/utils/social-links";
 import { ABOUT_CONSTANTS } from "../constants/about.constants";
 
 export interface AboutPageViewProps {
@@ -16,34 +18,32 @@ function AboutLinks({ profile }: { profile: PublicProfile | null }) {
   if (!profile) {
     return null;
   }
+  const socialLinks = resolveProfileSocialLinks(profile);
+  const resumeHref = resolveMediaDownloadUrl(profile.resumePdfUrl);
+  const resumeFileName = extractMediaFileName(profile.resumePdfUrl);
 
   return (
     <LayoutContainer layout="row-wrap" align="center" gap="xs">
       <ExternalLink
-        href={profile.resumePdfUrl}
+        href={resumeHref}
         variant="primary"
         size="sm"
-        download
+        download={resumeFileName ?? true}
         leftIcon={<Download size={14} />}
       >
         {ABOUT_CONSTANTS.resumeLabel}
       </ExternalLink>
-      <ExternalLink
-        href={profile.githubUrl}
-        variant="secondary"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {ABOUT_CONSTANTS.githubLabel}
-      </ExternalLink>
-      <ExternalLink
-        href={profile.linkedinUrl}
-        variant="secondary"
-        size="sm"
-        rightIcon={<ExternalIcon size={14} />}
-      >
-        {ABOUT_CONSTANTS.linkedinLabel}
-      </ExternalLink>
+      {socialLinks.map((item) => (
+        <ExternalLink
+          key={`${item.label}-${item.href}`}
+          href={item.href}
+          variant="secondary"
+          size="sm"
+          rightIcon={<ExternalIcon size={14} />}
+        >
+          {item.label}
+        </ExternalLink>
+      ))}
     </LayoutContainer>
   );
 }

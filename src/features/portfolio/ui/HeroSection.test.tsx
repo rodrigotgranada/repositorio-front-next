@@ -34,6 +34,10 @@ describe("HeroSection", () => {
       "href",
       "https://cdn.example.com/cv.pdf"
     );
+    expect(screen.getByRole("link", { name: PORTFOLIO_CONSTANTS.resumeLabel })).toHaveAttribute(
+      "download",
+      "cv.pdf"
+    );
     expect(screen.getByRole("link", { name: PORTFOLIO_CONSTANTS.ctaProjects })).toBeInTheDocument();
   });
 

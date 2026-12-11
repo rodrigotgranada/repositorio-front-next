@@ -56,6 +56,10 @@ describe("AboutPageView", () => {
       "href",
       "https://cdn.example.com/cv.pdf"
     );
+    expect(screen.getByRole("link", { name: ABOUT_CONSTANTS.resumeLabel })).toHaveAttribute(
+      "download",
+      "cv.pdf"
+    );
     expect(screen.getByText("Quarkus")).toBeInTheDocument();
     expect(screen.getByText("Dev Java")).toBeInTheDocument();
   });

@@ -1,4 +1,11 @@
-import { isBlobUrl, isLocalMediaUrl, isValidSafeUrl, resolveMediaSrc } from "./sanitize";
+import {
+  extractMediaFileName,
+  isBlobUrl,
+  isLocalMediaUrl,
+  isValidSafeUrl,
+  resolveMediaDownloadUrl,
+  resolveMediaSrc,
+} from "./sanitize";
 
 describe("sanitize utils", () => {
   it("detects temporary blob URLs", () => {
@@ -33,5 +40,22 @@ describe("sanitize utils", () => {
     expect(isLocalMediaUrl("https://api.prod.com/public/media/a.png")).toBe(true);
     expect(isLocalMediaUrl("https://storage.googleapis.com/bucket/avatar.png")).toBe(false);
     expect(isLocalMediaUrl(null)).toBe(false);
+  });
+
+  it("builds attachment download URLs and extracts clean file names", () => {
+    expect(resolveMediaDownloadUrl("/public/media/RodrigoGranadaIn.pdf", "http://localhost:8080")).toBe(
+      "http://localhost:8080/public/media/RodrigoGranadaIn.pdf?download=1"
+    );
+    expect(resolveMediaDownloadUrl("https://cdn.example.com/RodrigoGranadaIn.pdf")).toBe(
+      "https://cdn.example.com/RodrigoGranadaIn.pdf"
+    );
+    expect(extractMediaFileName("/public/media/RodrigoGranadaIn.pdf?download=1")).toBe(
+      "RodrigoGranadaIn.pdf"
+    );
+    expect(
+      extractMediaFileName(
+        "https://firebasestorage.googleapis.com/v0/b/proj/o/portfolio%2FRodrigoGranadaIn.pdf?alt=media"
+      )
+    ).toBe("RodrigoGranadaIn.pdf");
   });
 });

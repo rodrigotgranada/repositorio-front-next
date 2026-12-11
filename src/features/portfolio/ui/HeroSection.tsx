@@ -3,6 +3,7 @@ import { ArrowRight, Download, ExternalLink as ExternalIcon, MapPin } from "luci
 import type { PublicProfile, PublicSiteConfig } from "@/shared/types";
 import { Badge, ExternalLink, LayoutContainer, NavLink, Text, Title } from "@/shared/ui/atoms";
 import { SafeImage } from "@/shared/ui/molecules";
+import { extractMediaFileName, resolveMediaDownloadUrl } from "@/shared/utils/sanitize";
 import { resolveProfileSocialLinks } from "@/shared/utils/social-links";
 import { PORTFOLIO_CONSTANTS } from "../constants/portfolio.constants";
 
@@ -16,14 +17,16 @@ function HeroSocialLinks({ profile }: { profile: PublicProfile | null }) {
     return null;
   }
   const socialLinks = resolveProfileSocialLinks(profile);
+  const resumeHref = resolveMediaDownloadUrl(profile.resumePdfUrl);
+  const resumeFileName = extractMediaFileName(profile.resumePdfUrl);
 
   return (
     <LayoutContainer layout="row-wrap" align="center" gap="xs">
       <ExternalLink
-        href={profile.resumePdfUrl}
+        href={resumeHref}
         variant="secondary"
         size="sm"
-        download
+        download={resumeFileName ?? true}
         leftIcon={<Download size={14} />}
       >
         {PORTFOLIO_CONSTANTS.resumeLabel}

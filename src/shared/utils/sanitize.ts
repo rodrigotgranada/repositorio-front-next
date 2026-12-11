@@ -53,3 +53,33 @@ export function resolveMediaSrc(url: string | null | undefined, apiBaseUrl?: str
   const base = (apiBaseUrl ?? process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
   return base ? `${base}${trimmed}` : trimmed;
 }
+
+export function resolveMediaDownloadUrl(url: string | null | undefined, apiBaseUrl?: string): string | null {
+  const resolved = resolveMediaSrc(url, apiBaseUrl);
+  if (!resolved) {
+    return null;
+  }
+  if (resolved.includes("/public/media/") && !resolved.includes("download=")) {
+    const separator = resolved.includes("?") ? "&" : "?";
+    return `${resolved}${separator}download=1`;
+  }
+  return resolved;
+}
+
+export function extractMediaFileName(url: string | null | undefined): string | undefined {
+  if (!url) {
+    return undefined;
+  }
+  const pathOnly = url.split("?")[0]?.split("#")[0] ?? "";
+  const rawName = pathOnly.substring(pathOnly.lastIndexOf("/") + 1);
+  if (!rawName) {
+    return undefined;
+  }
+  try {
+    const decoded = decodeURIComponent(rawName);
+    const segment = decoded.substring(decoded.lastIndexOf("/") + 1).trim();
+    return segment || undefined;
+  } catch {
+    return rawName.trim() || undefined;
+  }
+}

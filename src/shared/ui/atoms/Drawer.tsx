@@ -40,7 +40,7 @@ export function Drawer({
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="rounded-md p-1 text-text-secondary hover:bg-surface-elevated hover:text-text-primary focus-visible:outline-2 focus-visible:outline-brand"
+            className="cursor-pointer rounded-md p-1 text-text-secondary hover:bg-surface-elevated hover:text-text-primary focus-visible:outline-2 focus-visible:outline-brand"
           >
             <X className="h-5 w-5" />
           </button>

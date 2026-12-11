@@ -56,7 +56,7 @@ const DEFAULTS = {
 function resolveButtonClassName(variant: ButtonVariant, size: ButtonSize, iconOnly: boolean, fullWidth: boolean): string {
   const sizeClass = iconOnly ? ICON_ONLY_SIZE_CLASSES[size] : SIZE_CLASSES[size];
   const widthClass = fullWidth ? "w-full" : "";
-  return `inline-flex shrink-0 items-center justify-center font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${sizeClass} ${widthClass}`;
+  return `inline-flex shrink-0 cursor-pointer items-center justify-center font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${sizeClass} ${widthClass}`;
 }
 
 export function Button(rawProps: ButtonProps) {

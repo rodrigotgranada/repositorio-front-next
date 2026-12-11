@@ -124,6 +124,10 @@ export function useAdminProjects() {
   const [isSaving, setIsSaving] = useState(false);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const [pendingImageEdit, setPendingImageEdit] = useState<{
+    file: File;
+    target: "cover" | "gallery";
+  } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ProjectSummary | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackNotice | null>(null);
@@ -277,6 +281,28 @@ export function useAdminProjects() {
     }
   };
 
+  const openCoverEditor = (file: File) => {
+    setPendingImageEdit({ file, target: "cover" });
+  };
+
+  const openGalleryEditor = (file: File) => {
+    setPendingImageEdit({ file, target: "gallery" });
+  };
+
+  const closeImageEditor = () => {
+    setPendingImageEdit(null);
+  };
+
+  const confirmImageEdit = async (editedFile: File) => {
+    const target = pendingImageEdit?.target ?? "cover";
+    setPendingImageEdit(null);
+    if (target === "cover") {
+      await uploadCover(editedFile);
+      return;
+    }
+    await uploadGalleryItem(editedFile);
+  };
+
   return {
     projects,
     isLoading,
@@ -286,6 +312,7 @@ export function useAdminProjects() {
     isSaving,
     isUploadingCover,
     isUploadingGallery,
+    pendingImageEdit,
     deleteTarget,
     isDeleting,
     feedback,
@@ -295,6 +322,10 @@ export function useAdminProjects() {
     updateField,
     uploadCover,
     uploadGalleryItem,
+    openCoverEditor,
+    openGalleryEditor,
+    closeImageEditor,
+    confirmImageEdit,
     updateGalleryCaption,
     removeGalleryItem,
     saveProject,

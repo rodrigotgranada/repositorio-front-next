@@ -15,6 +15,8 @@ const MOCK_PROFILE: PublicProfile = {
   githubUrl: "https://github.com/rodrigotgranada",
   linkedinUrl: null,
   whatsappUrl: null,
+  instagramUrl: "https://instagram.com/rodrigo",
+  twitterUrl: "https://x.com/rodrigo",
   avatarUrl: null,
   resumePdfUrl: null,
   stacks: [],
@@ -29,6 +31,12 @@ describe("ContactPageView", () => {
     expect(screen.getByRole("form", { name: CONTACT_CONSTANTS.formAriaLabel })).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: CONTACT_CONSTANTS.githubLabel })
+    ).toHaveLength(2);
+    expect(
+      screen.getAllByRole("link", { name: CONTACT_CONSTANTS.instagramLabel })
+    ).toHaveLength(2);
+    expect(
+      screen.getAllByRole("link", { name: CONTACT_CONSTANTS.twitterLabel })
     ).toHaveLength(2);
   });
 });

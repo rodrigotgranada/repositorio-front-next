@@ -3,7 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { uploadMediaFile } from "@/shared/services/media-upload.service";
 import { useAuthStore } from "@/shared/stores/useAuthStore";
-import type { AvailabilityStatus, ProfileStackItem, UpsertProfilePayload } from "@/shared/types";
+import type {
+  AvailabilityStatus,
+  ProfileStackItem,
+  PublicProfile,
+  UpsertProfilePayload,
+} from "@/shared/types";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import {
   fetchAdminProfile,
@@ -23,6 +28,8 @@ export interface ProfileFormState {
   githubUrl: string;
   linkedinUrl: string;
   whatsappUrl: string;
+  instagramUrl: string;
+  twitterUrl: string;
   avatarUrl: string;
   resumePdfUrl: string;
   stacks: ProfileStackItem[];
@@ -39,6 +46,8 @@ const EMPTY_PROFILE: ProfileFormState = {
   githubUrl: "",
   linkedinUrl: "",
   whatsappUrl: "",
+  instagramUrl: "",
+  twitterUrl: "",
   avatarUrl: "",
   resumePdfUrl: "",
   stacks: [],
@@ -56,11 +65,37 @@ function toPayload(form: ProfileFormState): UpsertProfilePayload {
     githubUrl: form.githubUrl.trim() || null,
     linkedinUrl: form.linkedinUrl.trim() || null,
     whatsappUrl: form.whatsappUrl.trim() || null,
+    instagramUrl: form.instagramUrl.trim() || null,
+    twitterUrl: form.twitterUrl.trim() || null,
     avatarUrl: form.avatarUrl.trim() || null,
     resumePdfUrl: form.resumePdfUrl.trim() || null,
     stacks: form.stacks
       .filter((s) => s.category.trim() && s.name.trim())
       .map((s, idx) => ({ category: s.category.trim(), name: s.name.trim(), displayOrder: idx })),
+  };
+}
+
+function textOrEmpty(value: string | null | undefined): string {
+  return value ?? "";
+}
+
+function toFormState(profile: PublicProfile): ProfileFormState {
+  return {
+    fullName: profile.fullName,
+    headline: profile.headline,
+    pitch: profile.pitch,
+    bio: profile.bio,
+    location: textOrEmpty(profile.location),
+    availabilityStatus: profile.availabilityStatus,
+    contactEmail: profile.contactEmail,
+    githubUrl: textOrEmpty(profile.githubUrl),
+    linkedinUrl: textOrEmpty(profile.linkedinUrl),
+    whatsappUrl: textOrEmpty(profile.whatsappUrl),
+    instagramUrl: textOrEmpty(profile.instagramUrl),
+    twitterUrl: textOrEmpty(profile.twitterUrl),
+    avatarUrl: textOrEmpty(profile.avatarUrl),
+    resumePdfUrl: textOrEmpty(profile.resumePdfUrl),
+    stacks: profile.stacks ?? [],
   };
 }
 
@@ -78,21 +113,7 @@ export function useAdminProfile() {
     try {
       const profile = await fetchAdminProfile();
       if (profile) {
-        setForm({
-          fullName: profile.fullName,
-          headline: profile.headline,
-          pitch: profile.pitch,
-          bio: profile.bio,
-          location: profile.location ?? "",
-          availabilityStatus: profile.availabilityStatus,
-          contactEmail: profile.contactEmail,
-          githubUrl: profile.githubUrl ?? "",
-          linkedinUrl: profile.linkedinUrl ?? "",
-          whatsappUrl: profile.whatsappUrl ?? "",
-          avatarUrl: profile.avatarUrl ?? "",
-          resumePdfUrl: profile.resumePdfUrl ?? "",
-          stacks: profile.stacks ?? [],
-        });
+        setForm(toFormState(profile));
       }
     } finally {
       setIsLoading(false);

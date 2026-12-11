@@ -15,6 +15,8 @@ const MOCK_PROFILE: PublicProfile = {
   githubUrl: "https://github.com/rodrigotgranada",
   linkedinUrl: "https://linkedin.com/in/rodrigo",
   whatsappUrl: null,
+  instagramUrl: "https://instagram.com/rodrigo",
+  twitterUrl: "https://x.com/rodrigo",
   avatarUrl: null,
   resumePdfUrl: null,
   stacks: [],
@@ -41,6 +43,12 @@ describe("PublicFooter", () => {
     expect(
       screen.getByRole("link", { name: PUBLIC_FOOTER_CONSTANTS.channels.linkedin })
     ).toHaveAttribute("href", "https://linkedin.com/in/rodrigo");
+    expect(
+      screen.getByRole("link", { name: PUBLIC_FOOTER_CONSTANTS.channels.instagram })
+    ).toHaveAttribute("href", "https://instagram.com/rodrigo");
+    expect(
+      screen.getByRole("link", { name: PUBLIC_FOOTER_CONSTANTS.channels.twitter })
+    ).toHaveAttribute("href", "https://x.com/rodrigo");
     expect(
       screen.getByRole("link", { name: PUBLIC_FOOTER_CONSTANTS.channels.email })
     ).toHaveAttribute("href", "mailto:rodrigotgranada@gmail.com");

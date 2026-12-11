@@ -50,9 +50,13 @@ describe("useAdminProjects", () => {
     act(() => result.current.openCreate());
     const file = new File(["png"], "cover.png", { type: "image/png" });
 
+    act(() => result.current.openCoverEditor(file));
+    expect(result.current.pendingImageEdit?.target).toBe("cover");
+
     await act(async () => {
-      await result.current.uploadCover(file);
+      await result.current.confirmImageEdit(file);
     });
+    expect(result.current.pendingImageEdit).toBeNull();
     expect(result.current.form.coverImageUrl).toBe(
       "https://storage.googleapis.com/portfolio/cover.png"
     );

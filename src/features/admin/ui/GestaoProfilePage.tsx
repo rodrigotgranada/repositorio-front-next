@@ -9,6 +9,7 @@ import {
   Input,
   LayoutContainer,
   Select,
+  Text,
   Textarea,
   Title,
 } from "@/shared/ui/atoms";
@@ -57,7 +58,95 @@ function ProfileBasicSection({
   );
 }
 
-function ProfileMediaAndLinksSection({
+function ProfileSocialLinksSection({
+  form,
+  onUpdate,
+}: {
+  form: ProfileFormState;
+  onUpdate: <K extends keyof ProfileFormState>(key: K, value: ProfileFormState[K]) => void;
+}) {
+  return (
+    <LayoutContainer layout="card" padding="lg" gap="md">
+      <LayoutContainer layout="stack" gap="xs">
+        <Title as="h3" size="md">
+          {ADMIN_CONSTANTS.profile.fields.socialTitle}
+        </Title>
+        <Text size="xs" tone="secondary">
+          {ADMIN_CONSTANTS.profile.fields.socialSubtitle}
+        </Text>
+      </LayoutContainer>
+
+      <LayoutContainer layout="grid-2" gap="md">
+        <FormField
+          label={ADMIN_CONSTANTS.profile.fields.contactEmail}
+          htmlFor="profile-contact-email"
+          required
+        >
+          <Input
+            id="profile-contact-email"
+            type="email"
+            value={form.contactEmail}
+            onChange={(e) => onUpdate("contactEmail", e.target.value)}
+          />
+        </FormField>
+        <FormField
+          label={ADMIN_CONSTANTS.profile.fields.whatsappUrl}
+          htmlFor="profile-whatsapp-url"
+        >
+          <Input
+            id="profile-whatsapp-url"
+            placeholder={ADMIN_CONSTANTS.profile.fields.whatsappPlaceholder}
+            value={form.whatsappUrl}
+            onChange={(e) => onUpdate("whatsappUrl", e.target.value)}
+          />
+        </FormField>
+        <FormField
+          label={ADMIN_CONSTANTS.profile.fields.linkedinUrl}
+          htmlFor="profile-linkedin-url"
+        >
+          <Input
+            id="profile-linkedin-url"
+            placeholder={ADMIN_CONSTANTS.profile.fields.linkedinPlaceholder}
+            value={form.linkedinUrl}
+            onChange={(e) => onUpdate("linkedinUrl", e.target.value)}
+          />
+        </FormField>
+        <FormField label={ADMIN_CONSTANTS.profile.fields.githubUrl} htmlFor="profile-github-url">
+          <Input
+            id="profile-github-url"
+            placeholder={ADMIN_CONSTANTS.profile.fields.githubPlaceholder}
+            value={form.githubUrl}
+            onChange={(e) => onUpdate("githubUrl", e.target.value)}
+          />
+        </FormField>
+        <FormField
+          label={ADMIN_CONSTANTS.profile.fields.instagramUrl}
+          htmlFor="profile-instagram-url"
+        >
+          <Input
+            id="profile-instagram-url"
+            placeholder={ADMIN_CONSTANTS.profile.fields.instagramPlaceholder}
+            value={form.instagramUrl}
+            onChange={(e) => onUpdate("instagramUrl", e.target.value)}
+          />
+        </FormField>
+        <FormField
+          label={ADMIN_CONSTANTS.profile.fields.twitterUrl}
+          htmlFor="profile-twitter-url"
+        >
+          <Input
+            id="profile-twitter-url"
+            placeholder={ADMIN_CONSTANTS.profile.fields.twitterPlaceholder}
+            value={form.twitterUrl}
+            onChange={(e) => onUpdate("twitterUrl", e.target.value)}
+          />
+        </FormField>
+      </LayoutContainer>
+    </LayoutContainer>
+  );
+}
+
+function ProfileMediaSection({
   form,
   isUploadingAvatar,
   isUploadingResume,
@@ -74,25 +163,6 @@ function ProfileMediaAndLinksSection({
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
-      <LayoutContainer layout="grid-2" gap="md">
-        <FormField label={ADMIN_CONSTANTS.profile.fields.contactEmail} required>
-          <Input
-            type="email"
-            value={form.contactEmail}
-            onChange={(e) => onUpdate("contactEmail", e.target.value)}
-          />
-        </FormField>
-        <FormField label={ADMIN_CONSTANTS.profile.fields.githubUrl}>
-          <Input value={form.githubUrl} onChange={(e) => onUpdate("githubUrl", e.target.value)} />
-        </FormField>
-        <FormField label={ADMIN_CONSTANTS.profile.fields.linkedinUrl}>
-          <Input value={form.linkedinUrl} onChange={(e) => onUpdate("linkedinUrl", e.target.value)} />
-        </FormField>
-        <FormField label={ADMIN_CONSTANTS.profile.fields.whatsappUrl}>
-          <Input value={form.whatsappUrl} onChange={(e) => onUpdate("whatsappUrl", e.target.value)} />
-        </FormField>
-      </LayoutContainer>
-
       <LayoutContainer layout="grid-2" gap="md">
         <LayoutContainer layout="stack" gap="xs">
           <FormField label={ADMIN_CONSTANTS.profile.fields.avatarUrl}>
@@ -188,7 +258,8 @@ export function GestaoProfilePage() {
       ) : (
         <LayoutContainer layout="stack" gap="md">
           <ProfileBasicSection form={vm.form} onUpdate={vm.updateField} />
-          <ProfileMediaAndLinksSection
+          <ProfileSocialLinksSection form={vm.form} onUpdate={vm.updateField} />
+          <ProfileMediaSection
             form={vm.form}
             isUploadingAvatar={vm.isUploadingAvatar}
             isUploadingResume={vm.isUploadingResume}

@@ -10,6 +10,8 @@ export const CONTACT_CONSTANTS = {
   linkedinLabel: "LinkedIn",
   githubLabel: "GitHub",
   whatsappLabel: "WhatsApp",
+  instagramLabel: "Instagram",
+  twitterLabel: "Twitter / X",
   submitLabel: "Enviar Mensagem",
   submittingLabel: "Enviando...",
   successMessage: "Mensagem recebida! Retornarei em breve no e-mail informado.",

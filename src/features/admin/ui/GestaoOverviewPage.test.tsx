@@ -27,6 +27,7 @@ describe("GestaoOverviewPage", () => {
   it("renders metrics, module switches including adminLinkEnabled and triggers save", async () => {
     const user = userEvent.setup();
     const toggleFlag = jest.fn();
+    const toggleOperationalEdit = jest.fn();
     const saveSettings = jest.fn();
     const testEmailDelivery = jest.fn();
 
@@ -35,6 +36,7 @@ describe("GestaoOverviewPage", () => {
       isSaving: false,
       isRevalidating: false,
       isTestingEmail: false,
+      isOperationalEditable: false,
       metrics: { projectsCount: 3, experiencesCount: 2, messagesCount: 7 },
       feedback: null,
       settingsForm: {
@@ -51,6 +53,7 @@ describe("GestaoOverviewPage", () => {
         contactEnabled: true,
         adminLinkEnabled: true,
       },
+      toggleOperationalEdit,
       toggleFlag,
       updateTextField: jest.fn(),
       updateStorageProvider: jest.fn(),
@@ -63,6 +66,10 @@ describe("GestaoOverviewPage", () => {
     render(<GestaoOverviewPage />);
 
     expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.getByLabelText(ADMIN_CONSTANTS.overview.fields.emailFrom)).toBeDisabled();
+    await user.click(screen.getByLabelText(ADMIN_CONSTANTS.overview.unlockOperationalLabel));
+    expect(toggleOperationalEdit).toHaveBeenCalledWith(true);
+
     expect(
       screen.getByLabelText(ADMIN_CONSTANTS.overview.switches.adminLinkEnabled)
     ).toBeInTheDocument();

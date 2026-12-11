@@ -15,6 +15,8 @@ export const PORTFOLIO_CONSTANTS = {
   githubLabel: "GitHub",
   linkedinLabel: "LinkedIn",
   whatsappLabel: "WhatsApp",
+  instagramLabel: "Instagram",
+  twitterLabel: "Twitter / X",
   featuredEyebrow: "Selecao",
   featuredTitle: "Projetos em Destaque",
   featuredSubtitle: "Estudos de caso arquiteturais com foco em producao e trade-offs reais.",

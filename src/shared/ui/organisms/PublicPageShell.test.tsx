@@ -25,6 +25,8 @@ describe("PublicPageShell", () => {
           githubUrl: "https://github.com/rodrigotgranada",
           linkedinUrl: null,
           whatsappUrl: null,
+          instagramUrl: null,
+          twitterUrl: null,
           avatarUrl: null,
           resumePdfUrl: null,
           stacks: [],

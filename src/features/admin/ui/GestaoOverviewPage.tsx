@@ -3,7 +3,7 @@
 import React from "react";
 import { Mail, RefreshCw, Save } from "lucide-react";
 import type { UpdateAdminSettingsPayload } from "@/shared/types";
-import { Button, Input, LayoutContainer, Select, Switch, Text, Title } from "@/shared/ui/atoms";
+import { Button, Input, LayoutContainer, NavLink, Select, Switch, Text, Title } from "@/shared/ui/atoms";
 import { FormField, LoadingState, SectionHeader, Toast } from "@/shared/ui/molecules";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import {
@@ -78,20 +78,42 @@ function ModuleSwitchesCard({
 
 function OperationalSettingsCard({
   form,
+  isEditable,
+  onToggleEditable,
   onToggle,
   onTextChange,
   onProviderChange,
 }: {
   form: UpdateAdminSettingsPayload;
+  isEditable: boolean;
+  onToggleEditable: (checked: boolean) => void;
   onToggle: (key: BooleanSettingKey, checked: boolean) => void;
   onTextChange: (key: TextSettingKey, value: string) => void;
   onProviderChange: (value: "local" | "firebase") => void;
 }) {
   return (
     <LayoutContainer layout="card" padding="lg" gap="md">
-      <Title as="h3" size="md">
-        {ADMIN_CONSTANTS.overview.operationalTitle}
-      </Title>
+      <LayoutContainer layout="row-wrap" align="center" justify="between" gap="sm">
+        <Title as="h3" size="md">
+          {ADMIN_CONSTANTS.overview.operationalTitle}
+        </Title>
+        <LayoutContainer layout="row" align="center" gap="sm">
+          <Text size="xs" tone="secondary" weight="medium">
+            {ADMIN_CONSTANTS.overview.unlockOperationalLabel}
+          </Text>
+          <Switch
+            label={ADMIN_CONSTANTS.overview.unlockOperationalLabel}
+            checked={isEditable}
+            onCheckedChange={onToggleEditable}
+          />
+        </LayoutContainer>
+      </LayoutContainer>
+
+      {!isEditable ? (
+        <Text size="xs" tone="secondary">
+          {ADMIN_CONSTANTS.overview.lockedOperationalHint}
+        </Text>
+      ) : null}
 
       <LayoutContainer layout="stack" gap="xs">
         <LayoutContainer layout="row" align="center" justify="between" gap="sm">
@@ -101,6 +123,7 @@ function OperationalSettingsCard({
           <Switch
             label={ADMIN_CONSTANTS.overview.fields.emailEnabled}
             checked={form.emailEnabled}
+            disabled={!isEditable}
             onCheckedChange={(checked) => onToggle("emailEnabled", checked)}
           />
         </LayoutContainer>
@@ -114,6 +137,7 @@ function OperationalSettingsCard({
           <Input
             id="set-email-from"
             value={form.emailFrom}
+            disabled={!isEditable}
             onChange={(e) => onTextChange("emailFrom", e.target.value)}
           />
         </FormField>
@@ -122,6 +146,7 @@ function OperationalSettingsCard({
           <Input
             id="set-email-to"
             value={form.emailTo ?? ""}
+            disabled={!isEditable}
             onChange={(e) => onTextChange("emailTo", e.target.value)}
           />
         </FormField>
@@ -134,6 +159,7 @@ function OperationalSettingsCard({
             id="set-storage-provider"
             options={[...ADMIN_CONSTANTS.overview.storageOptions]}
             value={form.storageProvider}
+            disabled={!isEditable}
             onChange={(e) => onProviderChange(e.target.value as "local" | "firebase")}
           />
         </FormField>
@@ -142,6 +168,7 @@ function OperationalSettingsCard({
           <Input
             id="set-fb-bucket"
             value={form.firebaseBucket ?? ""}
+            disabled={!isEditable}
             onChange={(e) => onTextChange("firebaseBucket", e.target.value)}
           />
         </FormField>
@@ -150,6 +177,7 @@ function OperationalSettingsCard({
           <Input
             id="set-fb-folder"
             value={form.firebaseFolder}
+            disabled={!isEditable}
             onChange={(e) => onTextChange("firebaseFolder", e.target.value)}
           />
         </FormField>
@@ -161,6 +189,7 @@ function OperationalSettingsCard({
           <Input
             id="set-base-url"
             value={form.storagePublicBaseUrl}
+            disabled={!isEditable}
             onChange={(e) => onTextChange("storagePublicBaseUrl", e.target.value)}
           />
         </FormField>
@@ -178,16 +207,21 @@ export function GestaoOverviewPage() {
       title={ADMIN_CONSTANTS.overview.title}
       subtitle={ADMIN_CONSTANTS.overview.subtitle}
       action={
-        <Button
-          variant="secondary"
-          size="sm"
-          isLoading={overview.isRevalidating}
-          disabled={overview.isRevalidating}
-          leftIcon={<RefreshCw size={14} />}
-          onClick={overview.revalidateCache}
-        >
-          {ADMIN_CONSTANTS.overview.revalidateButton}
-        </Button>
+        <LayoutContainer layout="row-wrap" align="center" gap="xs">
+          <NavLink href="/gestao/perfil" variant="button-secondary">
+            {ADMIN_CONSTANTS.overview.socialShortcutLabel}
+          </NavLink>
+          <Button
+            variant="secondary"
+            size="sm"
+            isLoading={overview.isRevalidating}
+            disabled={overview.isRevalidating}
+            leftIcon={<RefreshCw size={14} />}
+            onClick={overview.revalidateCache}
+          >
+            {ADMIN_CONSTANTS.overview.revalidateButton}
+          </Button>
+        </LayoutContainer>
       }
     >
       {overview.feedback ? (
@@ -207,6 +241,8 @@ export function GestaoOverviewPage() {
           <ModuleSwitchesCard form={overview.settingsForm} onToggle={overview.toggleFlag} />
           <OperationalSettingsCard
             form={overview.settingsForm}
+            isEditable={overview.isOperationalEditable}
+            onToggleEditable={overview.toggleOperationalEdit}
             onToggle={overview.toggleFlag}
             onTextChange={overview.updateTextField}
             onProviderChange={overview.updateStorageProvider}

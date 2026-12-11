@@ -42,6 +42,8 @@ export interface PublicProfile {
   githubUrl: string | null;
   linkedinUrl: string | null;
   whatsappUrl: string | null;
+  instagramUrl: string | null;
+  twitterUrl: string | null;
   avatarUrl: string | null;
   resumePdfUrl: string | null;
   stacks: ProfileStackItem[];
@@ -88,6 +90,8 @@ export interface UpsertProfilePayload {
   githubUrl: string | null;
   linkedinUrl: string | null;
   whatsappUrl: string | null;
+  instagramUrl: string | null;
+  twitterUrl: string | null;
   avatarUrl: string | null;
   resumePdfUrl: string | null;
   stacks: ProfileStackItem[];

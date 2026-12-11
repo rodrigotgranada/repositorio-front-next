@@ -15,6 +15,8 @@ const MOCK_PROFILE: PublicProfile = {
   githubUrl: "https://github.com/rodrigotgranada",
   linkedinUrl: "https://linkedin.com/in/rodrigo",
   whatsappUrl: null,
+  instagramUrl: null,
+  twitterUrl: null,
   avatarUrl: "https://cdn.example.com/avatar.png",
   resumePdfUrl: "https://cdn.example.com/cv.pdf",
   stacks: [],

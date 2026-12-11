@@ -19,6 +19,8 @@ function buildSocialLinks(profile: PublicProfile | null | undefined) {
     { label: PUBLIC_FOOTER_CONSTANTS.channels.github, href: profile.githubUrl },
     { label: PUBLIC_FOOTER_CONSTANTS.channels.linkedin, href: profile.linkedinUrl },
     { label: PUBLIC_FOOTER_CONSTANTS.channels.whatsapp, href: profile.whatsappUrl },
+    { label: PUBLIC_FOOTER_CONSTANTS.channels.instagram, href: profile.instagramUrl },
+    { label: PUBLIC_FOOTER_CONSTANTS.channels.twitter, href: profile.twitterUrl },
     { label: PUBLIC_FOOTER_CONSTANTS.channels.email, href: emailHref },
   ].filter((item) => Boolean(item.href && item.href.trim()));
 }

@@ -3,7 +3,7 @@
 import React from "react";
 import { Plus } from "lucide-react";
 import { Badge, Button, LayoutContainer, Text, Title } from "@/shared/ui/atoms";
-import { ConfirmModal, EmptyState, LoadingState, TagList, Toast } from "@/shared/ui/molecules";
+import { ConfirmModal, EmptyState, ImageEditorModal, LoadingState, TagList, Toast } from "@/shared/ui/molecules";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import { useAdminProjects } from "../hooks/useAdminProjects";
 import { GestaoShell } from "./GestaoShell";
@@ -78,11 +78,18 @@ export function GestaoProjectsPage() {
         isUploadingGallery={vm.isUploadingGallery}
         onClose={vm.closeDrawer}
         onUpdate={vm.updateField}
-        onUploadCover={vm.uploadCover}
-        onUploadGallery={vm.uploadGalleryItem}
+        onUploadCover={vm.openCoverEditor}
+        onUploadGallery={vm.openGalleryEditor}
         onUpdateCaption={vm.updateGalleryCaption}
         onRemoveGalleryItem={vm.removeGalleryItem}
         onSave={vm.saveProject}
+      />
+
+      <ImageEditorModal
+        file={vm.pendingImageEdit?.file ?? null}
+        defaultMode={vm.pendingImageEdit?.target === "cover" ? "rect-16-9" : "full"}
+        onClose={vm.closeImageEditor}
+        onConfirm={vm.confirmImageEdit}
       />
 
       <ConfirmModal

@@ -58,6 +58,22 @@ function ContactChannelsCard({ profile }: { profile: PublicProfile | null }) {
         >
           {CONTACT_CONSTANTS.whatsappLabel}
         </ExternalLink>
+        <ExternalLink
+          href={profile.instagramUrl}
+          variant="secondary"
+          size="sm"
+          rightIcon={<ExternalIcon size={14} />}
+        >
+          {CONTACT_CONSTANTS.instagramLabel}
+        </ExternalLink>
+        <ExternalLink
+          href={profile.twitterUrl}
+          variant="secondary"
+          size="sm"
+          rightIcon={<ExternalIcon size={14} />}
+        >
+          {CONTACT_CONSTANTS.twitterLabel}
+        </ExternalLink>
       </LayoutContainer>
     </LayoutContainer>
   );

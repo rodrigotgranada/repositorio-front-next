@@ -6,6 +6,8 @@ export const PUBLIC_FOOTER_CONSTANTS = {
     github: "GitHub",
     linkedin: "LinkedIn",
     whatsapp: "WhatsApp",
+    instagram: "Instagram",
+    twitter: "Twitter / X",
     email: "E-mail",
   },
 } as const;

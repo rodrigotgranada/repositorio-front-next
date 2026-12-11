@@ -50,6 +50,22 @@ function HeroSocialLinks({ profile }: { profile: PublicProfile | null }) {
       >
         {PORTFOLIO_CONSTANTS.whatsappLabel}
       </ExternalLink>
+      <ExternalLink
+        href={profile.instagramUrl}
+        variant="ghost"
+        size="sm"
+        rightIcon={<ExternalIcon size={14} />}
+      >
+        {PORTFOLIO_CONSTANTS.instagramLabel}
+      </ExternalLink>
+      <ExternalLink
+        href={profile.twitterUrl}
+        variant="ghost"
+        size="sm"
+        rightIcon={<ExternalIcon size={14} />}
+      >
+        {PORTFOLIO_CONSTANTS.twitterLabel}
+      </ExternalLink>
     </LayoutContainer>
   );
 }

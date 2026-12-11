@@ -15,6 +15,8 @@ const MOCK_PROFILE: PublicProfile = {
   githubUrl: "https://github.com/rodrigotgranada",
   linkedinUrl: null,
   whatsappUrl: null,
+  instagramUrl: null,
+  twitterUrl: null,
   avatarUrl: null,
   resumePdfUrl: "https://cdn.example.com/cv.pdf",
   stacks: [{ category: "Backend", name: "Quarkus", displayOrder: 0 }],

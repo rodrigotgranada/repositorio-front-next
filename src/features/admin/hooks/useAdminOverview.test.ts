@@ -64,6 +64,9 @@ describe("useAdminOverview", () => {
     const { result } = renderHook(() => useAdminOverview());
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.isOperationalEditable).toBe(false);
+    act(() => result.current.toggleOperationalEdit(true));
+    expect(result.current.isOperationalEditable).toBe(true);
     expect(result.current.metrics).toEqual({
       projectsCount: 2,
       experiencesCount: 1,

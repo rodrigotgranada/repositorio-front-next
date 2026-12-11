@@ -63,6 +63,7 @@ export function useAdminOverview() {
   const [isSaving, setIsSaving] = useState(false);
   const [isRevalidating, setIsRevalidating] = useState(false);
   const [isTestingEmail, setIsTestingEmail] = useState(false);
+  const [isOperationalEditable, setIsOperationalEditable] = useState(false);
   const [settingsForm, setSettingsForm] = useState<UpdateAdminSettingsPayload | null>(null);
   const [metrics, setMetrics] = useState<OverviewMetrics>({
     projectsCount: 0,
@@ -181,9 +182,11 @@ export function useAdminOverview() {
     isSaving,
     isRevalidating,
     isTestingEmail,
+    isOperationalEditable,
     settingsForm,
     metrics,
     feedback,
+    toggleOperationalEdit: (checked: boolean) => setIsOperationalEditable(checked),
     toggleFlag,
     updateTextField,
     updateStorageProvider,

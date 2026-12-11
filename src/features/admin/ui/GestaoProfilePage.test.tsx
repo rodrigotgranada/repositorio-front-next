@@ -36,6 +36,8 @@ describe("GestaoProfilePage", () => {
         githubUrl: "",
         linkedinUrl: "",
         whatsappUrl: "",
+        instagramUrl: "",
+        twitterUrl: "",
         avatarUrl: "",
         resumePdfUrl: "",
         stacks: [],
@@ -54,6 +56,10 @@ describe("GestaoProfilePage", () => {
     });
 
     render(<GestaoProfilePage />);
+
+    expect(screen.getByText(ADMIN_CONSTANTS.profile.fields.socialTitle)).toBeInTheDocument();
+    expect(screen.getByLabelText(ADMIN_CONSTANTS.profile.fields.instagramUrl)).toBeInTheDocument();
+    expect(screen.getByLabelText(ADMIN_CONSTANTS.profile.fields.twitterUrl)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.addStackButton }));
     expect(addStack).toHaveBeenCalledTimes(1);

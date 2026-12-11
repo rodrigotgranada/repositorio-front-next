@@ -29,6 +29,7 @@ describe("PortfolioHomePage", () => {
           aboutEnabled: false,
           experiencesEnabled: false,
           contactEnabled: false,
+          adminLinkEnabled: false,
         }}
       />
     );

@@ -28,6 +28,7 @@ describe("public-api", () => {
       aboutEnabled: true,
       experiencesEnabled: false,
       contactEnabled: true,
+      adminLinkEnabled: false,
     };
     global.fetch = jest.fn().mockResolvedValueOnce({
       ok: true,

@@ -15,7 +15,11 @@ export interface AdminSidebarProps {
   onLogout: () => void;
 }
 
-export function AdminSidebar({ currentPath = "/admin", userName, onLogout }: AdminSidebarProps) {
+export function AdminSidebar({
+  currentPath = ADMIN_SIDEBAR_CONSTANTS.defaultPath,
+  userName,
+  onLogout,
+}: AdminSidebarProps) {
   return (
     <LayoutContainer as="aside" layout="card" padding="md" gap="md" ariaLabel="Menu administrativo">
       <LayoutContainer layout="row" align="center" justify="between">
@@ -27,7 +31,7 @@ export function AdminSidebar({ currentPath = "/admin", userName, onLogout }: Adm
 
       {userName ? (
         <LayoutContainer layout="surface" padding="sm">
-          <NavLink href="/admin/perfil" variant="nav">
+          <NavLink href={ADMIN_SIDEBAR_CONSTANTS.profileHref} variant="nav">
             {userName}
           </NavLink>
         </LayoutContainer>

@@ -13,6 +13,7 @@ export interface PublicSiteConfig {
   aboutEnabled: boolean;
   experiencesEnabled: boolean;
   contactEnabled: boolean;
+  adminLinkEnabled: boolean;
 }
 
 export const DEFAULT_SITE_CONFIG: PublicSiteConfig = {
@@ -20,6 +21,7 @@ export const DEFAULT_SITE_CONFIG: PublicSiteConfig = {
   aboutEnabled: true,
   experiencesEnabled: true,
   contactEnabled: true,
+  adminLinkEnabled: true,
 };
 
 export interface ProfileStackItem {
@@ -56,10 +58,111 @@ export interface PublicExperience {
   endDate: string | null;
   current: boolean;
   description: string;
-  highlights: string[];
+  highlights: string | null;
   displayOrder: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface UpsertExperiencePayload {
+  title: string;
+  organization: string;
+  type: ExperienceType;
+  location: string | null;
+  startDate: string;
+  endDate: string | null;
+  current: boolean;
+  description: string;
+  highlights: string | null;
+  displayOrder: number;
+}
+
+export interface UpsertProfilePayload {
+  fullName: string;
+  headline: string;
+  pitch: string;
+  bio: string;
+  location: string | null;
+  availabilityStatus: AvailabilityStatus;
+  contactEmail: string;
+  githubUrl: string | null;
+  linkedinUrl: string | null;
+  whatsappUrl: string | null;
+  avatarUrl: string | null;
+  resumePdfUrl: string | null;
+  stacks: ProfileStackItem[];
+}
+
+export interface UpsertProjectPayload {
+  title: string;
+  slug: string | null;
+  summary: string;
+  problemStatement: string;
+  architectureDecisions: string;
+  tradeOffs: string;
+  status: ProjectStatus;
+  featured: boolean;
+  published: boolean;
+  coverImageUrl: string | null;
+  liveUrl: string | null;
+  repositoryUrl: string | null;
+  repositoryPrivate: boolean;
+  repositoryNote: string | null;
+  displayOrder: number;
+  tags: string[];
+  gallery: ProjectGalleryItem[];
+}
+
+export interface AdminAppSettings {
+  id: string;
+  emailEnabled: boolean;
+  emailFrom: string;
+  emailTo: string | null;
+  storageProvider: "local" | "firebase";
+  firebaseBucket: string | null;
+  firebaseFolder: string;
+  storagePublicBaseUrl: string;
+  projectsEnabled: boolean;
+  aboutEnabled: boolean;
+  experiencesEnabled: boolean;
+  contactEnabled: boolean;
+  adminLinkEnabled: boolean;
+  updatedAt: string;
+}
+
+export interface UpdateAdminSettingsPayload {
+  emailEnabled: boolean;
+  emailFrom: string;
+  emailTo: string | null;
+  storageProvider: "local" | "firebase";
+  firebaseBucket: string | null;
+  firebaseFolder: string;
+  storagePublicBaseUrl: string;
+  projectsEnabled: boolean;
+  aboutEnabled: boolean;
+  experiencesEnabled: boolean;
+  contactEnabled: boolean;
+  adminLinkEnabled: boolean;
+}
+
+export interface AdminContactMessage {
+  id: string;
+  senderName: string;
+  senderEmail: string;
+  subject: string;
+  message: string;
+  read: boolean;
+  emailNotificationStatus: string;
+  createdAt: string;
+  readAt: string | null;
+}
+
+export interface PageResponse<T> {
+  items: T[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
 }
 
 export interface ProjectSummary {

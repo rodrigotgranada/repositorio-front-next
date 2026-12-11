@@ -30,6 +30,7 @@ describe("PublicHeader", () => {
           aboutEnabled: true,
           experiencesEnabled: false,
           contactEnabled: false,
+          adminLinkEnabled: false,
         }}
       />
     );
@@ -38,9 +39,11 @@ describe("PublicHeader", () => {
     expect(screen.getByRole("link", { name: "Sobre" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Projetos" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Contato" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: PUBLIC_HEADER_CONSTANTS.adminLabel })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: PUBLIC_HEADER_CONSTANTS.openMenuLabel }));
     expect(screen.queryByRole("link", { name: "Projetos" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Contato" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: PUBLIC_HEADER_CONSTANTS.adminLabel })).not.toBeInTheDocument();
   });
 });

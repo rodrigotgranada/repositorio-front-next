@@ -44,6 +44,7 @@ describe("HeroSection", () => {
           aboutEnabled: false,
           experiencesEnabled: false,
           contactEnabled: false,
+          adminLinkEnabled: false,
         }}
       />
     );

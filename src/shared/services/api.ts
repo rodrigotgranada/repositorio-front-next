@@ -45,7 +45,7 @@ api.interceptors.response.use(
   (error: AxiosError) => {
     const status = error.response?.status;
     const requestUrl = error.config?.url ?? "";
-    if (status === 401 && !requestUrl.includes("/auth/login")) {
+    if (status === 401 && !requestUrl.includes("/auth/login") && !requestUrl.includes("/auth/google")) {
       useAuthStore.getState().clearSession();
       notifyUnauthorized();
     }

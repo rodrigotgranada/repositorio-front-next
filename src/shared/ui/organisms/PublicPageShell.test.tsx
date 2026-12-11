@@ -11,6 +11,7 @@ describe("PublicPageShell", () => {
           aboutEnabled: true,
           experiencesEnabled: true,
           contactEnabled: false,
+          adminLinkEnabled: true,
         }}
       >
         <span>Conteudo da Pagina</span>

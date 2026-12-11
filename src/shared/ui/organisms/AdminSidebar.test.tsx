@@ -8,12 +8,16 @@ describe("AdminSidebar", () => {
     const user = userEvent.setup();
     const onLogout = jest.fn();
 
-    render(<AdminSidebar currentPath="/admin/projetos" userName="Rodrigo" onLogout={onLogout} />);
+    render(<AdminSidebar currentPath="/gestao/projetos" userName="Rodrigo" onLogout={onLogout} />);
 
     expect(screen.getByText("Rodrigo")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Projetos & Cases" })).toHaveAttribute(
       "aria-current",
       "page"
+    );
+    expect(screen.getByRole("link", { name: "Projetos & Cases" })).toHaveAttribute(
+      "href",
+      "/gestao/projetos"
     );
 
     await user.click(screen.getByRole("button", { name: ADMIN_SIDEBAR_CONSTANTS.logoutLabel }));

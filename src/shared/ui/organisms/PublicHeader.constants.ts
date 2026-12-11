@@ -10,7 +10,7 @@ export const PUBLIC_HEADER_CONSTANTS = {
   brandTitle: "Rodrigo Granada",
   brandHref: "/",
   adminLabel: "Painel Admin",
-  adminHref: "/admin",
+  adminHref: "/gestao",
   openMenuLabel: "Abrir menu de navegacao",
   closeMenuLabel: "Fechar menu de navegacao",
   links: [

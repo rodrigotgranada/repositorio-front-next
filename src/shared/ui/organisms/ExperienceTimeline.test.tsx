@@ -14,7 +14,7 @@ const MOCK_EXPERIENCES: PublicExperience[] = [
     endDate: null,
     current: true,
     description: "Arquitetura de APIs em Java 21 e Quarkus.",
-    highlights: ["Quarkus 3", "PostgreSQL"],
+    highlights: "Quarkus 3, PostgreSQL",
     displayOrder: 0,
     createdAt: "2024-01-15T00:00:00Z",
     updatedAt: "2024-01-15T00:00:00Z",

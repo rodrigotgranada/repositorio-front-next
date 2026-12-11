@@ -16,6 +16,16 @@ export interface ExperienceTimelineProps {
   subtitle?: string;
 }
 
+function parseHighlights(raw: string | null | undefined): string[] {
+  if (!raw) {
+    return [];
+  }
+  return raw
+    .split(/[,\n]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function ExperienceItemCard({ item }: { item: PublicExperience }) {
   const period = formatPeriodPtBr(
     item.startDate,
@@ -26,6 +36,7 @@ function ExperienceItemCard({ item }: { item: PublicExperience }) {
   const typeLabel = EXPERIENCE_TIMELINE_CONSTANTS.typeLabels[item.type];
   const typeTone = EXPERIENCE_TIMELINE_CONSTANTS.typeTones[item.type];
   const subtitle = item.location ? `${item.organization} — ${item.location}` : item.organization;
+  const highlights = parseHighlights(item.highlights);
 
   return (
     <LayoutContainer as="article" layout="card" padding="md" gap="sm">
@@ -48,7 +59,7 @@ function ExperienceItemCard({ item }: { item: PublicExperience }) {
       <Text size="sm" tone="primary">
         {item.description}
       </Text>
-      <TagList tags={item.highlights} tone="neutral" />
+      <TagList tags={highlights} tone="neutral" />
     </LayoutContainer>
   );
 }

@@ -28,6 +28,7 @@ describe("NotFoundPageView", () => {
           aboutEnabled: true,
           experiencesEnabled: false,
           contactEnabled: false,
+          adminLinkEnabled: false,
         }}
       />
     );

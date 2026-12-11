@@ -32,7 +32,7 @@ const MOCK_EXP: PublicExperience[] = [
     endDate: null,
     current: true,
     description: "Atuacao backend.",
-    highlights: ["Java 21"],
+    highlights: "Java 21",
     displayOrder: 0,
     createdAt: "2024-01-01T00:00:00Z",
     updatedAt: "2024-01-01T00:00:00Z",
@@ -68,6 +68,7 @@ describe("AboutPageView", () => {
           aboutEnabled: true,
           experiencesEnabled: false,
           contactEnabled: true,
+          adminLinkEnabled: true,
         }}
       />
     );

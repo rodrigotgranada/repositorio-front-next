@@ -60,13 +60,15 @@ export function PublicHeader(rawProps: PublicHeaderProps) {
                 {item.label}
               </NavLink>
             ))}
-            <NavLink
-              href={PUBLIC_HEADER_CONSTANTS.adminHref}
-              variant="button-secondary"
-              active={isRouteActive(activePath, PUBLIC_HEADER_CONSTANTS.adminHref)}
-            >
-              {PUBLIC_HEADER_CONSTANTS.adminLabel}
-            </NavLink>
+            {siteConfig.adminLinkEnabled ? (
+              <NavLink
+                href={PUBLIC_HEADER_CONSTANTS.adminHref}
+                variant="button-secondary"
+                active={isRouteActive(activePath, PUBLIC_HEADER_CONSTANTS.adminHref)}
+              >
+                {PUBLIC_HEADER_CONSTANTS.adminLabel}
+              </NavLink>
+            ) : null}
             <ThemeToggle />
           </LayoutContainer>
 
@@ -106,13 +108,15 @@ export function PublicHeader(rawProps: PublicHeaderProps) {
                 {item.label}
               </NavLink>
             ))}
-            <NavLink
-              href={PUBLIC_HEADER_CONSTANTS.adminHref}
-              variant="button-secondary"
-              active={isRouteActive(activePath, PUBLIC_HEADER_CONSTANTS.adminHref)}
-            >
-              {PUBLIC_HEADER_CONSTANTS.adminLabel}
-            </NavLink>
+            {siteConfig.adminLinkEnabled ? (
+              <NavLink
+                href={PUBLIC_HEADER_CONSTANTS.adminHref}
+                variant="button-secondary"
+                active={isRouteActive(activePath, PUBLIC_HEADER_CONSTANTS.adminHref)}
+              >
+                {PUBLIC_HEADER_CONSTANTS.adminLabel}
+              </NavLink>
+            ) : null}
           </LayoutContainer>
         ) : null}
       </LayoutContainer>

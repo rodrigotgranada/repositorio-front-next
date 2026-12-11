@@ -8,6 +8,7 @@ export type LayoutKind =
   | "grid-2"
   | "grid-3"
   | "page"
+  | "admin-shell"
   | "card"
   | "surface"
   | "center";
@@ -40,6 +41,7 @@ const KIND_CLASSES: Record<LayoutKind, string> = {
   "grid-2": "grid grid-cols-1 md:grid-cols-2",
   "grid-3": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
   page: "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8",
+  "admin-shell": "grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] items-start",
   card: "flex flex-col rounded-xl border border-border-subtle bg-surface shadow-sm",
   surface: "rounded-xl border border-border-subtle bg-surface-elevated",
   center: "flex items-center justify-center",

@@ -1,0 +1,75 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { ADMIN_CONSTANTS } from "../constants/admin.constants";
+import { useAdminOverview } from "../hooks/useAdminOverview";
+import { GestaoOverviewPage } from "./GestaoOverviewPage";
+
+jest.mock("../hooks/useAdminOverview", () => ({
+  useAdminOverview: jest.fn(),
+}));
+
+jest.mock("./GestaoShell", () => ({
+  GestaoShell: ({
+    children,
+    action,
+  }: {
+    children: React.ReactNode;
+    action?: React.ReactNode;
+  }) => (
+    <div>
+      {action}
+      {children}
+    </div>
+  ),
+}));
+
+describe("GestaoOverviewPage", () => {
+  it("renders metrics, module switches including adminLinkEnabled and triggers save", async () => {
+    const user = userEvent.setup();
+    const toggleFlag = jest.fn();
+    const saveSettings = jest.fn();
+
+    (useAdminOverview as jest.Mock).mockReturnValue({
+      isLoading: false,
+      isSaving: false,
+      isRevalidating: false,
+      metrics: { projectsCount: 3, experiencesCount: 2, messagesCount: 7 },
+      feedback: null,
+      settingsForm: {
+        emailEnabled: true,
+        emailFrom: "Portfolio <noreply@dev.com>",
+        emailTo: "rtgranada@gmail.com",
+        storageProvider: "firebase",
+        firebaseBucket: "rodrigo-granada.appspot.com",
+        firebaseFolder: "portfolio",
+        storagePublicBaseUrl: "/public/media",
+        projectsEnabled: true,
+        aboutEnabled: true,
+        experiencesEnabled: true,
+        contactEnabled: true,
+        adminLinkEnabled: true,
+      },
+      toggleFlag,
+      updateTextField: jest.fn(),
+      updateStorageProvider: jest.fn(),
+      saveSettings,
+      revalidateCache: jest.fn(),
+      dismissFeedback: jest.fn(),
+    });
+
+    render(<GestaoOverviewPage />);
+
+    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(ADMIN_CONSTANTS.overview.switches.adminLinkEnabled)
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByLabelText(ADMIN_CONSTANTS.overview.switches.adminLinkEnabled));
+    expect(toggleFlag).toHaveBeenCalledWith("adminLinkEnabled", false);
+
+    await user.click(
+      screen.getByRole("button", { name: ADMIN_CONSTANTS.overview.saveSettingsButton })
+    );
+    expect(saveSettings).toHaveBeenCalledTimes(1);
+  });
+});

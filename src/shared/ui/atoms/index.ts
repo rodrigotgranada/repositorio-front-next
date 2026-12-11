@@ -4,6 +4,7 @@ export * from "./Drawer";
 export * from "./ExternalLink";
 export * from "./FileTriggerButton";
 export * from "./Form";
+export * from "./ImageCropCanvas";
 export * from "./Input";
 export * from "./JsonLdScript";
 export * from "./LayoutContainer";

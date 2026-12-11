@@ -23,6 +23,7 @@ describe("GestaoProfilePage", () => {
       isSaving: false,
       isUploadingAvatar: false,
       isUploadingResume: false,
+      pendingAvatarFile: null,
       feedback: null,
       form: {
         fullName: "Rodrigo Granada",
@@ -44,6 +45,9 @@ describe("GestaoProfilePage", () => {
       updateStack: jest.fn(),
       removeStack: jest.fn(),
       uploadAvatar: jest.fn(),
+      openAvatarEditor: jest.fn(),
+      closeAvatarEditor: jest.fn(),
+      confirmAvatarUpload: jest.fn(),
       uploadResumePdf: jest.fn(),
       saveProfile,
       dismissFeedback: jest.fn(),

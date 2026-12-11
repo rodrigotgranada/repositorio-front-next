@@ -27,9 +27,9 @@ export const ADMIN_CONSTANTS = {
       contactEnabled: "Modulo Contato (/contato e formulario)",
       adminLinkEnabled: "Exibir botao 'Painel Admin' no Header publico",
     },
-    operationalTitle: "E-mail & Armazenamento",
+    operationalTitle: "E-mail (Resend) & Armazenamento",
     emailHint:
-      "Na conta gratuita do Resend sem dominio proprio verificado, use Remetente = Portfolio <onboarding@resend.dev> e Destinatario = rodrigotgranada@gmail.com.",
+      "A chave RESEND_API_KEY ja fica segura no Render. Aqui voce so liga o envio, deixa Remetente = Portfolio <onboarding@resend.dev> e informa seu Gmail em Destinatario (rodrigotgranada@gmail.com).",
     testEmailButton: "Testar Envio de E-mail",
     testingEmailLabel: "Testando envio...",
     testEmailFallbackError: "Nao foi possivel testar o envio de e-mail agora.",

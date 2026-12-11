@@ -3,6 +3,7 @@ export * from "./ConfirmModal";
 export * from "./EmptyState";
 export * from "./ErrorState";
 export * from "./FormField";
+export * from "./ImageEditorModal";
 export * from "./ImageLightbox";
 export * from "./LoadingState";
 export * from "./SafeImage";

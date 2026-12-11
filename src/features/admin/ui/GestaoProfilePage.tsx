@@ -12,7 +12,7 @@ import {
   Textarea,
   Title,
 } from "@/shared/ui/atoms";
-import { FormField, LoadingState, SafeImage, Toast } from "@/shared/ui/molecules";
+import { FormField, ImageEditorModal, LoadingState, SafeImage, Toast } from "@/shared/ui/molecules";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import { useAdminProfile, type ProfileFormState } from "../hooks/useAdminProfile";
 import { AdminPasswordCard } from "./AdminPasswordCard";
@@ -193,7 +193,7 @@ export function GestaoProfilePage() {
             isUploadingAvatar={vm.isUploadingAvatar}
             isUploadingResume={vm.isUploadingResume}
             onUpdate={vm.updateField}
-            onUploadAvatar={vm.uploadAvatar}
+            onUploadAvatar={vm.openAvatarEditor}
             onUploadResume={vm.uploadResumePdf}
           />
           <ProfileStacksSection
@@ -216,6 +216,12 @@ export function GestaoProfilePage() {
           <AdminPasswordCard />
         </LayoutContainer>
       )}
+      <ImageEditorModal
+        file={vm.pendingAvatarFile}
+        defaultMode="circle"
+        onClose={vm.closeAvatarEditor}
+        onConfirm={vm.confirmAvatarUpload}
+      />
     </GestaoShell>
   );
 }

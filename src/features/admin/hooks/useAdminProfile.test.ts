@@ -32,7 +32,7 @@ describe("useAdminProfile", () => {
   });
 
   it("uploads avatar and resume PDF before saving profile", async () => {
-    (uploadMediaFile as jest.Mock).mockResolvedValueOnce({
+    (uploadMediaFile as jest.Mock).mockResolvedValue({
       url: "https://storage.googleapis.com/portfolio/cv.pdf",
     });
     (upsertAdminProfile as jest.Mock).mockResolvedValueOnce({});
@@ -40,6 +40,21 @@ describe("useAdminProfile", () => {
 
     const { result } = renderHook(() => useAdminProfile());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      result.current.openAvatarEditor(new File(["raw"], "avatar.jpg", { type: "image/jpeg" }));
+    });
+    expect(result.current.pendingAvatarFile?.name).toBe("avatar.jpg");
+
+    await act(async () => {
+      await result.current.confirmAvatarUpload(
+        new File(["cropped"], "avatar.png", { type: "image/png" })
+      );
+    });
+    expect(result.current.pendingAvatarFile).toBeNull();
+    expect(result.current.form.avatarUrl).toBe(
+      "https://storage.googleapis.com/portfolio/cv.pdf"
+    );
 
     await act(async () => {
       await result.current.uploadResumePdf(

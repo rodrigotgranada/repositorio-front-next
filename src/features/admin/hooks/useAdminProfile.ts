@@ -71,6 +71,7 @@ export function useAdminProfile() {
   const [isSaving, setIsSaving] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isUploadingResume, setIsUploadingResume] = useState(false);
+  const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
   const [feedback, setFeedback] = useState<FeedbackNotice | null>(null);
 
   const loadProfile = useCallback(async () => {
@@ -174,18 +175,35 @@ export function useAdminProfile() {
     }
   };
 
+  const openAvatarEditor = (file: File) => {
+    setPendingAvatarFile(file);
+  };
+
+  const closeAvatarEditor = () => {
+    setPendingAvatarFile(null);
+  };
+
+  const confirmAvatarUpload = async (editedFile: File) => {
+    setPendingAvatarFile(null);
+    await uploadAvatar(editedFile);
+  };
+
   return {
     form,
     isLoading,
     isSaving,
     isUploadingAvatar,
     isUploadingResume,
+    pendingAvatarFile,
     feedback,
     updateField,
     addStack,
     updateStack,
     removeStack,
     uploadAvatar,
+    openAvatarEditor,
+    closeAvatarEditor,
+    confirmAvatarUpload,
     uploadResumePdf,
     saveProfile,
     dismissFeedback: () => setFeedback(null),

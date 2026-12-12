@@ -9,6 +9,7 @@ export type LayoutKind =
   | "grid-3"
   | "compact-row"
   | "inline-add"
+  | "floating-toast"
   | "divider"
   | "page"
   | "admin-shell"
@@ -45,6 +46,8 @@ const KIND_CLASSES: Record<LayoutKind, string> = {
   "grid-3": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
   "compact-row": "grid grid-cols-1 md:grid-cols-[190px_minmax(0,1fr)_auto] rounded-xl border border-border-subtle bg-surface-elevated/40",
   "inline-add": "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto]",
+  "floating-toast":
+    "fixed bottom-4 left-4 right-4 sm:left-auto sm:w-full sm:max-w-md z-[60] flex flex-col rounded-xl border border-border-subtle bg-surface shadow-xl",
   divider: "flex flex-col border-t border-border-subtle pt-5",
   page: "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8",
   "admin-shell": "grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] items-start",

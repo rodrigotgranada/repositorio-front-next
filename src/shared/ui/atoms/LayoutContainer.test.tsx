@@ -39,12 +39,18 @@ describe("LayoutContainer", () => {
     expect(screen.getByLabelText("Linha Compacta").className).toContain("rounded-xl");
   });
 
-  it("applies inline-add layout token", () => {
+  it("applies inline-add and floating-toast layout tokens", () => {
     render(
-      <LayoutContainer layout="inline-add" ariaLabel="Adicao Inline">
-        <span>Campo</span>
-      </LayoutContainer>
+      <>
+        <LayoutContainer layout="inline-add" ariaLabel="Adicao Inline">
+          <span>Campo</span>
+        </LayoutContainer>
+        <LayoutContainer layout="floating-toast" ariaLabel="Toast Flutuante">
+          <span>Aviso</span>
+        </LayoutContainer>
+      </>
     );
     expect(screen.getByLabelText("Adicao Inline").className).toContain("grid-cols-1");
+    expect(screen.getByLabelText("Toast Flutuante").className).toContain("fixed");
   });
 });

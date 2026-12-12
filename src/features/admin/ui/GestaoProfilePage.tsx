@@ -26,6 +26,7 @@ import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import { useAdminProfile, type ProfileFormState } from "../hooks/useAdminProfile";
 import { AdminPasswordCard } from "./AdminPasswordCard";
 import { GestaoShell } from "./GestaoShell";
+import { ProfileStacksSection } from "./ProfileStacksSection";
 
 function SectionSaveFooter({
   label,
@@ -376,78 +377,6 @@ function ProfileMediaSection({
   );
 }
 
-function ProfileStacksSection({
-  form,
-  isSaving,
-  disabled,
-  onAddStack,
-  onUpdateStack,
-  onRemoveStack,
-  onSave,
-}: {
-  form: ProfileFormState;
-  isSaving: boolean;
-  disabled: boolean;
-  onAddStack: () => void;
-  onUpdateStack: (idx: number, field: "category" | "name", value: string) => void;
-  onRemoveStack: (idx: number) => void;
-  onSave: () => void;
-}) {
-  return (
-    <LayoutContainer layout="card" padding="lg" gap="md">
-      <LayoutContainer layout="row-wrap" align="center" justify="between" gap="sm">
-        <LayoutContainer layout="stack" gap="xs">
-          <Title as="h3" size="md">
-            {ADMIN_CONSTANTS.profile.fields.stacksTitle}
-          </Title>
-          <Text size="xs" tone="secondary">
-            {ADMIN_CONSTANTS.profile.fields.stacksSubtitle}
-          </Text>
-        </LayoutContainer>
-        <Button variant="secondary" size="sm" leftIcon={<Plus size={14} />} onClick={onAddStack}>
-          {ADMIN_CONSTANTS.profile.addStackButton}
-        </Button>
-      </LayoutContainer>
-
-      <LayoutContainer layout="stack" gap="xs">
-        {form.stacks.map((item, idx) => (
-          <LayoutContainer key={`stack-${idx}`} layout="compact-row" padding="sm" gap="sm" align="center">
-            <Input
-              aria-label={ADMIN_CONSTANTS.profile.fields.stackCategory}
-              placeholder={ADMIN_CONSTANTS.profile.fields.stackCategory}
-              value={item.category}
-              onChange={(e) => onUpdateStack(idx, "category", e.target.value)}
-            />
-            <Input
-              aria-label={ADMIN_CONSTANTS.profile.fields.stackName}
-              placeholder={ADMIN_CONSTANTS.profile.fields.stackName}
-              value={item.name}
-              onChange={(e) => onUpdateStack(idx, "name", e.target.value)}
-            />
-            <LayoutContainer layout="row" align="center" justify="end">
-              <Button
-                variant="danger-ghost"
-                size="sm"
-                iconOnly
-                ariaLabel={ADMIN_CONSTANTS.profile.removeStackButton}
-                leftIcon={<Trash2 size={16} />}
-                onClick={() => onRemoveStack(idx)}
-              />
-            </LayoutContainer>
-          </LayoutContainer>
-        ))}
-      </LayoutContainer>
-
-      <SectionSaveFooter
-        label={ADMIN_CONSTANTS.profile.saveStacksButton}
-        isLoading={isSaving}
-        disabled={disabled}
-        onSave={onSave}
-      />
-    </LayoutContainer>
-  );
-}
-
 export function GestaoProfilePage() {
   const vm = useAdminProfile();
   const busy = vm.isSaving || vm.isUploadingAvatar || vm.isUploadingResume;
@@ -495,12 +424,9 @@ export function GestaoProfilePage() {
             onSave={vm.saveMedia}
           />
           <ProfileStacksSection
-            form={vm.form}
+            tabs={vm.stackTabs}
             isSaving={vm.savingSection === "stacks"}
             disabled={busy}
-            onAddStack={vm.addStack}
-            onUpdateStack={vm.updateStack}
-            onRemoveStack={vm.removeStack}
             onSave={vm.saveStacks}
           />
           <AdminPasswordCard />

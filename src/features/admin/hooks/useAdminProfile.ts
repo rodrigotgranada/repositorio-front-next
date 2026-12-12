@@ -25,6 +25,7 @@ import {
   updateAdminProfileStacks,
 } from "../services/admin.service";
 import type { FeedbackNotice } from "./useAdminOverview";
+import { useProfileStackTabs } from "./useProfileStackTabs";
 
 export type ProfileSectionKey = "basic" | "channels" | "media" | "stacks";
 
@@ -180,26 +181,9 @@ export function useAdminProfile() {
     }));
   };
 
-  const addStack = () => {
-    setForm((prev) => ({
-      ...prev,
-      stacks: [...prev.stacks, { category: "", name: "", displayOrder: prev.stacks.length }],
-    }));
-  };
-
-  const updateStack = (index: number, field: "category" | "name", value: string) => {
-    setForm((prev) => ({
-      ...prev,
-      stacks: prev.stacks.map((item, idx) => (idx === index ? { ...item, [field]: value } : item)),
-    }));
-  };
-
-  const removeStack = (index: number) => {
-    setForm((prev) => ({
-      ...prev,
-      stacks: prev.stacks.filter((_, idx) => idx !== index),
-    }));
-  };
+  const stackTabs = useProfileStackTabs(form.stacks, (updater) => {
+    setForm((prev) => ({ ...prev, stacks: updater(prev.stacks) }));
+  });
 
   const uploadAvatar = async (file: File) => {
     setIsUploadingAvatar(true);
@@ -301,9 +285,7 @@ export function useAdminProfile() {
     addSocialLink,
     updateSocialLink,
     removeSocialLink,
-    addStack,
-    updateStack,
-    removeStack,
+    stackTabs,
     uploadAvatar,
     openAvatarEditor: (file: File) => setPendingAvatarFile(file),
     closeAvatarEditor: () => setPendingAvatarFile(null),

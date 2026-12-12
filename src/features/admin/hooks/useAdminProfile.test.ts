@@ -140,9 +140,16 @@ describe("useAdminProfile", () => {
       result.current.updateField("headline", "Engenheiro Java");
       result.current.updateField("pitch", "Pitch");
       result.current.updateField("bio", "Bio");
-      result.current.addStack();
-      result.current.updateStack(0, "category", "Backend");
-      result.current.updateStack(0, "name", "Quarkus 3");
+      result.current.stackTabs.setNewCategoryName("Backend");
+    });
+    act(() => {
+      result.current.stackTabs.createCategory();
+    });
+    act(() => {
+      result.current.stackTabs.setNewTechName("Quarkus 3");
+    });
+    act(() => {
+      result.current.stackTabs.addTechsToActiveCategory();
     });
 
     await act(async () => {

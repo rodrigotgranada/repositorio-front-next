@@ -38,4 +38,13 @@ describe("LayoutContainer", () => {
     expect(screen.getByLabelText("Separador").className).toContain("border-t");
     expect(screen.getByLabelText("Linha Compacta").className).toContain("rounded-xl");
   });
+
+  it("applies inline-add layout token", () => {
+    render(
+      <LayoutContainer layout="inline-add" ariaLabel="Adicao Inline">
+        <span>Campo</span>
+      </LayoutContainer>
+    );
+    expect(screen.getByLabelText("Adicao Inline").className).toContain("grid-cols-1");
+  });
 });

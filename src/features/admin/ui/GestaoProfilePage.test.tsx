@@ -20,7 +20,7 @@ describe("GestaoProfilePage", () => {
     const saveMedia = jest.fn();
     const saveStacks = jest.fn();
     const addSocialLink = jest.fn();
-    const addStack = jest.fn();
+    const createCategory = jest.fn();
 
     (useAdminProfile as jest.Mock).mockReturnValue({
       isLoading: false,
@@ -47,9 +47,22 @@ describe("GestaoProfilePage", () => {
       addSocialLink,
       updateSocialLink: jest.fn(),
       removeSocialLink: jest.fn(),
-      addStack,
-      updateStack: jest.fn(),
-      removeStack: jest.fn(),
+      stackTabs: {
+        categories: ["Back-end & APIs"],
+        activeCategory: "Back-end & APIs",
+        categoryCounts: { "Back-end & APIs": 1 },
+        activeItems: [{ item: { category: "Back-end & APIs", name: "Quarkus 3", displayOrder: 0 }, globalIndex: 0 }],
+        newCategoryName: "",
+        newTechName: "",
+        setNewCategoryName: jest.fn(),
+        setNewTechName: jest.fn(),
+        selectCategory: jest.fn(),
+        createCategory,
+        removeCategory: jest.fn(),
+        addTechsToActiveCategory: jest.fn(),
+        updateTechName: jest.fn(),
+        removeTechAt: jest.fn(),
+      },
       uploadAvatar: jest.fn(),
       openAvatarEditor: jest.fn(),
       closeAvatarEditor: jest.fn(),
@@ -80,8 +93,10 @@ describe("GestaoProfilePage", () => {
     );
     expect(addSocialLink).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.addStackButton }));
-    expect(addStack).toHaveBeenCalledTimes(1);
+    await user.click(
+      screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.fields.createCategoryButton })
+    );
+    expect(createCategory).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveBasicButton }));
     expect(saveBasicInfo).toHaveBeenCalledTimes(1);

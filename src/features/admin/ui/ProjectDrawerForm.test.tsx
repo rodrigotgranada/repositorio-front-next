@@ -44,7 +44,12 @@ describe("ProjectDrawerForm", () => {
       />
     );
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog.firstElementChild?.className).toContain("max-w-5xl");
+    expect(screen.getByText(ADMIN_CONSTANTS.projects.sections.identityTitle)).toBeInTheDocument();
+    expect(screen.getByText(ADMIN_CONSTANTS.projects.sections.caseStudyTitle)).toBeInTheDocument();
+    expect(screen.getByText(ADMIN_CONSTANTS.projects.sections.mediaTitle)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.projects.saveButton }));
     expect(onSave).toHaveBeenCalledTimes(1);
   });

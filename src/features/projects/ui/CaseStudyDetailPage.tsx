@@ -65,7 +65,7 @@ function CaseStudySection({ title, body }: { title: string; body: string }) {
       <Title as="h2" size="lg">
         {title}
       </Title>
-      <Text size="md" tone="secondary">
+      <Text size="md" tone="secondary" preserveLineBreaks>
         {body}
       </Text>
     </LayoutContainer>

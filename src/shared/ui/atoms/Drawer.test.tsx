@@ -16,12 +16,14 @@ describe("Drawer", () => {
     const user = userEvent.setup();
     const onClose = jest.fn();
     render(
-      <Drawer isOpen onClose={onClose} title="Novo Projeto" footer={<span>Rodape</span>}>
+      <Drawer isOpen onClose={onClose} title="Novo Projeto" size="xl" footer={<span>Rodape</span>}>
         Formulario
       </Drawer>
     );
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog.firstElementChild?.className).toContain("max-w-5xl");
     expect(screen.getByText("Novo Projeto")).toBeInTheDocument();
     expect(screen.getByText("Formulario")).toBeInTheDocument();
     expect(screen.getByText("Rodape")).toBeInTheDocument();

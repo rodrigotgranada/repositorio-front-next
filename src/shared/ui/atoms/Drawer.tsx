@@ -3,14 +3,23 @@
 import React from "react";
 import { X } from "lucide-react";
 
+export type DrawerSize = "md" | "lg" | "xl";
+
 export interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  size?: DrawerSize;
   closeLabel?: string;
 }
+
+const SIZE_CLASSES: Record<DrawerSize, string> = {
+  md: "max-w-xl",
+  lg: "max-w-3xl",
+  xl: "max-w-5xl",
+};
 
 export function Drawer({
   isOpen,
@@ -18,6 +27,7 @@ export function Drawer({
   title,
   children,
   footer,
+  size = "md",
   closeLabel = "Fechar painel",
 }: DrawerProps) {
   if (!isOpen) {
@@ -31,7 +41,9 @@ export function Drawer({
       aria-labelledby="drawer-title"
       className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
     >
-      <div className="flex h-full w-full max-w-xl flex-col border-l border-border-subtle bg-surface shadow-2xl">
+      <div
+        className={`flex h-full w-full ${SIZE_CLASSES[size]} flex-col border-l border-border-subtle bg-surface shadow-2xl`}
+      >
         <div className="flex items-center justify-between border-b border-border-subtle px-6 py-4">
           <h3 id="drawer-title" className="text-lg font-semibold text-text-primary">
             {title}

@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
+import { AxiosError, type AxiosResponse } from "axios";
 import { useRouter } from "next/navigation";
 import { api } from "@/shared/services/api";
 import { useAuthStore } from "@/shared/stores/useAuthStore";
@@ -9,7 +10,7 @@ jest.mock("next/navigation", () => ({
 }));
 
 jest.mock("@/shared/services/api", () => ({
-  api: { get: jest.fn() },
+  api: { get: jest.fn(), post: jest.fn() },
   registerUnauthorizedHandler: jest.fn(),
 }));
 
@@ -27,18 +28,43 @@ describe("useAdminSession", () => {
     expect(replace).toHaveBeenCalledWith("/autenticacao");
   });
 
-  it("verifies /admin/me and exposes logout action", async () => {
-    useAuthStore
-      .getState()
-      .setSession("valid-jwt", { id: "1", email: "rtgranada@gmail.com", name: "Rodrigo", role: "ADMIN" });
-    (api.get as jest.Mock).mockResolvedValueOnce({ data: { role: "ADMIN" } });
+  it("silently refreshes session token and exposes logout action", async () => {
+    const user = { id: "1", email: "rtgranada@gmail.com", name: "Rodrigo", role: "ADMIN" };
+    useAuthStore.getState().setSession("initial-jwt", user);
+    (api.post as jest.Mock).mockResolvedValue({
+      data: { accessToken: "refreshed-jwt", user },
+    });
 
     const { result } = renderHook(() => useAdminSession());
 
     await waitFor(() => expect(result.current.isReady).toBe(true));
+    expect(api.post).toHaveBeenCalledWith("/admin/account/refresh");
+    expect(useAuthStore.getState().accessToken).toBe("refreshed-jwt");
 
     act(() => result.current.logout());
     expect(useAuthStore.getState().accessToken).toBeNull();
     expect(replace).toHaveBeenCalledWith("/autenticacao");
+  });
+
+  it("keeps session alive on transient network timeout and logs out only on 401/403", async () => {
+    const user = { id: "1", email: "rtgranada@gmail.com", name: "Rodrigo", role: "ADMIN" };
+    useAuthStore.getState().setSession("valid-jwt", user);
+    (api.post as jest.Mock).mockRejectedValueOnce(new Error("timeout of 45000ms exceeded"));
+
+    const { result, unmount } = renderHook(() => useAdminSession());
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    expect(replace).not.toHaveBeenCalled();
+    unmount();
+
+    const unauthorizedError = new AxiosError(
+      "Unauthorized",
+      "ERR_BAD_REQUEST",
+      undefined,
+      undefined,
+      { status: 401 } as AxiosResponse
+    );
+    (api.post as jest.Mock).mockRejectedValueOnce(unauthorizedError);
+    renderHook(() => useAdminSession());
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/autenticacao"));
   });
 });

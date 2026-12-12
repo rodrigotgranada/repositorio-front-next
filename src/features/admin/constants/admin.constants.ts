@@ -80,6 +80,13 @@ export const ADMIN_CONSTANTS = {
       { value: "IN_DEVELOPMENT", label: "Em Desenvolvimento" },
       { value: "ARCHIVED", label: "Arquivado" },
     ] satisfies Array<{ value: ProjectStatus; label: string }>,
+    sections: {
+      identityTitle: "Identidade & Metadados",
+      caseStudyTitle: "Estudo de Caso & Arquitetura",
+      mediaTitle: "Capa & Galeria de Prints",
+      coverLabel: "Capa Principal",
+      galleryLabel: "Galeria de Prints",
+    },
     fields: {
       title: "Titulo",
       slug: "Slug (opcional)",

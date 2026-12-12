@@ -28,7 +28,7 @@ export function notifyUnauthorized(): void {
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080",
-  timeout: 15000,
+  timeout: 45000,
 });
 
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {

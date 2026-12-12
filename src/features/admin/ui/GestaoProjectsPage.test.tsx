@@ -77,6 +77,8 @@ describe("GestaoProjectsPage", () => {
       pendingImageEdit: null,
       deleteTarget: null,
       isDeleting: false,
+      draggingId: null,
+      dragOverId: null,
       feedback: null,
       openCreate,
       openEdit,
@@ -91,6 +93,12 @@ describe("GestaoProjectsPage", () => {
       updateGalleryCaption: jest.fn(),
       removeGalleryItem: jest.fn(),
       saveProject: jest.fn(),
+      handleDragStart: jest.fn(),
+      handleDragOver: jest.fn(),
+      handleDragLeave: jest.fn(),
+      handleDrop: jest.fn(),
+      handleDragEnd: jest.fn(),
+      moveProjectByOffset: jest.fn(),
       requestDelete: jest.fn(),
       cancelDelete: jest.fn(),
       confirmDelete: jest.fn(),
@@ -99,6 +107,7 @@ describe("GestaoProjectsPage", () => {
 
     render(<GestaoProjectsPage />);
 
+    expect(screen.getByText("#0")).toBeInTheDocument();
     expect(screen.getByText("Portal EC Pelotas")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.projects.newButton }));
     expect(openCreate).toHaveBeenCalledTimes(1);

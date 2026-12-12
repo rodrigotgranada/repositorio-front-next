@@ -13,6 +13,7 @@ export * from "./Modal";
 export * from "./NavLink";
 export * from "./PdfPreview";
 export * from "./Select";
+export * from "./SortableCard";
 export * from "./Spinner";
 export * from "./Switch";
 export * from "./Text";

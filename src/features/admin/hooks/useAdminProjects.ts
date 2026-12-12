@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { uploadMediaFile } from "@/shared/services/media-upload.service";
 import { useAuthStore } from "@/shared/stores/useAuthStore";
 import type {
@@ -16,6 +16,7 @@ import {
   deleteAdminProject,
   fetchAdminProjectById,
   fetchAdminProjects,
+  reorderAdminProjects,
   triggerAdminRevalidation,
   updateAdminProject,
 } from "../services/admin.service";
@@ -60,6 +61,22 @@ const EMPTY_FORM: ProjectFormState = {
   tagsText: "",
   gallery: [],
 };
+
+function findMinimumAvailableOrder(projects: ProjectSummary[]): number {
+  const used = new Set(projects.map((p) => p.displayOrder));
+  let candidate = 0;
+  while (used.has(candidate)) {
+    candidate += 1;
+  }
+  return candidate;
+}
+
+function moveItemByIndex<T>(items: T[], fromIndex: number, toIndex: number): T[] {
+  const next = [...items];
+  const [moved] = next.splice(fromIndex, 1);
+  next.splice(toIndex, 0, moved);
+  return next;
+}
 
 function detailToForm(detail: ProjectDetail): ProjectFormState {
   return {
@@ -130,6 +147,8 @@ export function useAdminProjects() {
   } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ProjectSummary | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<FeedbackNotice | null>(null);
 
   const loadProjects = useCallback(async () => {
@@ -170,7 +189,7 @@ export function useAdminProjects() {
 
   const openCreate = () => {
     setEditingId(null);
-    setForm(EMPTY_FORM);
+    setForm({ ...EMPTY_FORM, displayOrder: findMinimumAvailableOrder(projects) });
     setIsDrawerOpen(true);
   };
 
@@ -303,6 +322,71 @@ export function useAdminProjects() {
     await uploadGalleryItem(editedFile);
   };
 
+  const applyReorder = async (fromIndex: number, toIndex: number) => {
+    if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex || toIndex >= projects.length) {
+      return;
+    }
+    const previous = projects;
+    const optimistic = moveItemByIndex(projects, fromIndex, toIndex).map((item, idx) => ({
+      ...item,
+      displayOrder: idx,
+    }));
+    setProjects(optimistic);
+    setFeedback(null);
+    try {
+      const updated = await reorderAdminProjects(optimistic.map((item) => item.id));
+      setProjects(updated);
+      await triggerAdminRevalidation(accessToken);
+      setFeedback({ type: "success", message: ADMIN_CONSTANTS.projects.reorderSuccess });
+    } catch {
+      setProjects(previous);
+      setFeedback({ type: "error", message: ADMIN_CONSTANTS.projects.reorderError });
+    }
+  };
+
+  const handleDragStart = (id: string, event: React.DragEvent<HTMLDivElement>) => {
+    setDraggingId(id);
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", id);
+  };
+
+  const handleDragOver = (id: string, event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    if (dragOverId !== id) {
+      setDragOverId(id);
+    }
+  };
+
+  const handleDragLeave = (id: string) => {
+    if (dragOverId === id) {
+      setDragOverId(null);
+    }
+  };
+
+  const handleDrop = async (targetId: string, event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const sourceId = draggingId ?? event.dataTransfer.getData("text/plain");
+    setDraggingId(null);
+    setDragOverId(null);
+    if (!sourceId || sourceId === targetId) {
+      return;
+    }
+    const fromIndex = projects.findIndex((p) => p.id === sourceId);
+    const toIndex = projects.findIndex((p) => p.id === targetId);
+    await applyReorder(fromIndex, toIndex);
+  };
+
+  const handleDragEnd = () => {
+    setDraggingId(null);
+    setDragOverId(null);
+  };
+
+  const moveProjectByOffset = async (id: string, delta: -1 | 1) => {
+    const index = projects.findIndex((p) => p.id === id);
+    await applyReorder(index, index + delta);
+  };
+
   return {
     projects,
     isLoading,
@@ -315,6 +399,8 @@ export function useAdminProjects() {
     pendingImageEdit,
     deleteTarget,
     isDeleting,
+    draggingId,
+    dragOverId,
     feedback,
     openCreate,
     openEdit,
@@ -329,6 +415,12 @@ export function useAdminProjects() {
     updateGalleryCaption,
     removeGalleryItem,
     saveProject,
+    handleDragStart,
+    handleDragOver,
+    handleDragLeave,
+    handleDrop,
+    handleDragEnd,
+    moveProjectByOffset,
     requestDelete: (project: ProjectSummary) => setDeleteTarget(project),
     cancelDelete: () => setDeleteTarget(null),
     confirmDelete,

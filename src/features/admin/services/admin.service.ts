@@ -67,6 +67,11 @@ export async function deleteAdminProject(id: string): Promise<void> {
   await api.delete(`/admin/projects/${id}`);
 }
 
+export async function reorderAdminProjects(orderedIds: string[]): Promise<ProjectSummary[]> {
+  const response = await api.put<ProjectSummary[]>("/admin/projects/reorder", { orderedIds });
+  return response.data;
+}
+
 export async function fetchAdminProfile(): Promise<PublicProfile | null> {
   try {
     const response = await api.get<PublicProfile>("/admin/profile");

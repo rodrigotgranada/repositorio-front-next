@@ -9,6 +9,7 @@ import {
   fetchAdminProjects,
   fetchAdminSettings,
   markAdminMessageRead,
+  reorderAdminProjects,
   testAdminEmailDelivery,
   triggerAdminRevalidation,
   updateAdminAccountPassword,
@@ -66,6 +67,7 @@ describe("admin.service", () => {
       adminLinkEnabled: true,
     });
     await fetchAdminProjects();
+    await reorderAdminProjects(["p-2", "p-1"]);
     await deleteAdminProject("p-1");
     await fetchAdminProfile();
     await updateAdminProfileBasic({
@@ -92,6 +94,9 @@ describe("admin.service", () => {
     expect(mockedGet).toHaveBeenCalledWith("/admin/settings");
     expect(mockedPut).toHaveBeenCalledWith("/admin/settings", expect.any(Object));
     expect(mockedGet).toHaveBeenCalledWith("/admin/projects");
+    expect(mockedPut).toHaveBeenCalledWith("/admin/projects/reorder", {
+      orderedIds: ["p-2", "p-1"],
+    });
     expect(mockedDelete).toHaveBeenCalledWith("/admin/projects/p-1");
     expect(mockedGet).toHaveBeenCalledWith("/admin/profile");
     expect(mockedPatch).toHaveBeenCalledWith("/admin/profile/basic", expect.any(Object));

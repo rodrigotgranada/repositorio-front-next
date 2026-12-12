@@ -5,6 +5,7 @@ import {
   createAdminProject,
   deleteAdminProject,
   fetchAdminProjects,
+  reorderAdminProjects,
   triggerAdminRevalidation,
 } from "../services/admin.service";
 import { useAdminProjects } from "./useAdminProjects";
@@ -15,6 +16,7 @@ jest.mock("../services/admin.service", () => ({
   createAdminProject: jest.fn(),
   updateAdminProject: jest.fn(),
   deleteAdminProject: jest.fn(),
+  reorderAdminProjects: jest.fn(),
   triggerAdminRevalidation: jest.fn(),
 }));
 
@@ -83,5 +85,44 @@ describe("useAdminProjects", () => {
     );
     expect(result.current.isDrawerOpen).toBe(false);
     expect(deleteAdminProject).not.toHaveBeenCalled();
+  });
+
+  it("suggests minimum available order and supports reordering projects", async () => {
+    const p0 = {
+      id: "p0",
+      title: "Pelotas",
+      slug: "pelotas",
+      summary: "Resumo",
+      status: "IN_PRODUCTION" as const,
+      featured: true,
+      published: true,
+      coverImageUrl: null,
+      liveUrl: null,
+      repositoryUrl: null,
+      repositoryPrivate: false,
+      repositoryNote: null,
+      displayOrder: 0,
+      tags: [],
+      updatedAt: "2026-01-01T00:00:00Z",
+    };
+    const p2 = { ...p0, id: "p2", title: "Eleven Sports", slug: "eleven", displayOrder: 2 };
+    (fetchAdminProjects as jest.Mock).mockResolvedValue([p0, p2]);
+    (reorderAdminProjects as jest.Mock).mockResolvedValue([
+      { ...p2, displayOrder: 0 },
+      { ...p0, displayOrder: 1 },
+    ]);
+    (triggerAdminRevalidation as jest.Mock).mockResolvedValue(true);
+
+    const { result } = renderHook(() => useAdminProjects());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    act(() => result.current.openCreate());
+    expect(result.current.form.displayOrder).toBe(1);
+
+    await act(async () => {
+      await result.current.moveProjectByOffset("p2", -1);
+    });
+    expect(reorderAdminProjects).toHaveBeenCalledWith(["p2", "p0"]);
+    expect(result.current.projects[0].id).toBe("p2");
   });
 });

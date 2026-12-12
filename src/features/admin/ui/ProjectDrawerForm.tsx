@@ -69,7 +69,10 @@ function ProjectIdentitySection({
             onChange={(e) => onUpdate("status", e.target.value as ProjectStatus)}
           />
         </FormField>
-        <FormField label={ADMIN_CONSTANTS.projects.fields.displayOrder}>
+        <FormField
+          label={ADMIN_CONSTANTS.projects.fields.displayOrder}
+          hint={ADMIN_CONSTANTS.projects.fields.orderConflictHint}
+        >
           <Input
             type="number"
             value={String(form.displayOrder)}
@@ -93,9 +96,9 @@ function ProjectIdentitySection({
         </FormField>
       </LayoutContainer>
 
-      <LayoutContainer layout="grid-3" gap="sm">
-        <LayoutContainer layout="row" align="center" justify="between" gap="xs">
-          <Text size="xs" weight="medium">
+      <LayoutContainer layout="divider" gap="xs">
+        <LayoutContainer layout="row" align="center" justify="between" gap="sm">
+          <Text size="sm" weight="medium">
             {ADMIN_CONSTANTS.projects.fields.published}
           </Text>
           <Switch
@@ -105,8 +108,8 @@ function ProjectIdentitySection({
           />
         </LayoutContainer>
 
-        <LayoutContainer layout="row" align="center" justify="between" gap="xs">
-          <Text size="xs" weight="medium">
+        <LayoutContainer layout="row" align="center" justify="between" gap="sm">
+          <Text size="sm" weight="medium">
             {ADMIN_CONSTANTS.projects.fields.featured}
           </Text>
           <Switch
@@ -116,8 +119,8 @@ function ProjectIdentitySection({
           />
         </LayoutContainer>
 
-        <LayoutContainer layout="row" align="center" justify="between" gap="xs">
-          <Text size="xs" weight="medium">
+        <LayoutContainer layout="row" align="center" justify="between" gap="sm">
+          <Text size="sm" weight="medium">
             {ADMIN_CONSTANTS.projects.fields.repositoryPrivate}
           </Text>
           <Switch

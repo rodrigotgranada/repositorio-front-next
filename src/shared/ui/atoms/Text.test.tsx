@@ -14,5 +14,8 @@ describe("Text", () => {
     const label = screen.getByText("E-mail");
     expect(label.tagName).toBe("LABEL");
     expect(label).toHaveAttribute("for", "email");
+
+    rerender(<Text preserveLineBreaks>{"Linha 1\nLinha 2"}</Text>);
+    expect(screen.getByText(/Linha 1/).className).toContain("whitespace-pre-line");
   });
 });

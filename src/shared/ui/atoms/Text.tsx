@@ -11,6 +11,7 @@ export interface TextProps {
   tone?: TextTone;
   size?: TextSize;
   weight?: TextWeight;
+  preserveLineBreaks?: boolean;
   htmlFor?: string;
 }
 
@@ -41,10 +42,12 @@ export function Text({
   tone = "primary",
   size = "md",
   weight = "normal",
+  preserveLineBreaks = false,
   htmlFor,
 }: TextProps) {
   const Tag = as;
-  const classes = `${TONE_CLASSES[tone]} ${SIZE_CLASSES[size]} ${WEIGHT_CLASSES[weight]}`;
+  const breakClass = preserveLineBreaks ? "whitespace-pre-line" : "";
+  const classes = `${TONE_CLASSES[tone]} ${SIZE_CLASSES[size]} ${WEIGHT_CLASSES[weight]} ${breakClass}`.trim();
 
   if (Tag === "label") {
     return (

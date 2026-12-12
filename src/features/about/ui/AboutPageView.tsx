@@ -93,7 +93,7 @@ function AboutProfileCard({ profile }: { profile: PublicProfile | null }) {
         </LayoutContainer>
       </LayoutContainer>
 
-      <Text size="md" tone="secondary">
+      <Text size="md" tone="secondary" preserveLineBreaks>
         {bio}
       </Text>
 

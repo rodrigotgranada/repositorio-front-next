@@ -122,7 +122,7 @@ export function HeroSection({ profile, siteConfig }: HeroSectionProps) {
 
       <HeroHeaderIdentity profile={profile} />
 
-      <Text size="md" tone="secondary">
+      <Text size="md" tone="secondary" preserveLineBreaks>
         {pitch}
       </Text>
 

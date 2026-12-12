@@ -1,5 +1,6 @@
 export * from "./Badge";
 export * from "./Button";
+export * from "./Chip";
 export * from "./Drawer";
 export * from "./ExternalLink";
 export * from "./FileTriggerButton";

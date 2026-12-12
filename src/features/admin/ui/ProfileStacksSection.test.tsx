@@ -15,7 +15,7 @@ function Harness({ onSave }: { onSave: () => void }) {
 }
 
 describe("ProfileStacksSection", () => {
-  it("creates category tabs and adds technologies inside the active tab", async () => {
+  it("creates category tabs, adds technologies as removable chips, and saves", async () => {
     const user = userEvent.setup();
     const onSave = jest.fn();
 
@@ -42,8 +42,16 @@ describe("ProfileStacksSection", () => {
     );
 
     expect(screen.getByRole("button", { name: "Front-end & Mobile (2)" })).toBeInTheDocument();
-    expect(screen.getByDisplayValue("Next.js")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("Tailwind CSS")).toBeInTheDocument();
+    expect(screen.getByText("Next.js")).toBeInTheDocument();
+    expect(screen.getByText("Tailwind CSS")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: `${ADMIN_CONSTANTS.profile.fields.removeTechAria}: Next.js`,
+      })
+    );
+    expect(screen.queryByText("Next.js")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Front-end & Mobile (1)" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: ADMIN_CONSTANTS.profile.saveStacksButton }));
     expect(onSave).toHaveBeenCalledTimes(1);

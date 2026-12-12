@@ -2,7 +2,7 @@
 
 import React from "react";
 import { FolderPlus, Plus, Save, Trash2 } from "lucide-react";
-import { Button, Input, LayoutContainer, Text, Title } from "@/shared/ui/atoms";
+import { Badge, Button, Chip, Input, LayoutContainer, Text, Title } from "@/shared/ui/atoms";
 import { ADMIN_CONSTANTS } from "../constants/admin.constants";
 import type { IndexedStackItem } from "../hooks/useProfileStackTabs";
 
@@ -38,11 +38,14 @@ function ActiveCategoryPanel({
   tabs: ProfileStackTabsViewModel;
 }) {
   return (
-    <LayoutContainer layout="surface" padding="md" gap="sm">
+    <LayoutContainer layout="surface" padding="md" gap="md">
       <LayoutContainer layout="row-wrap" align="center" justify="between" gap="xs">
-        <Text as="span" size="sm" weight="semibold">
-          {activeCategory}
-        </Text>
+        <LayoutContainer layout="row" align="center" gap="xs">
+          <Text as="span" size="sm" weight="semibold">
+            {activeCategory}
+          </Text>
+          <Badge tone="neutral">{tabs.activeItems.length}</Badge>
+        </LayoutContainer>
         <Button
           variant="danger-ghost"
           size="sm"
@@ -81,28 +84,14 @@ function ActiveCategoryPanel({
           {ADMIN_CONSTANTS.profile.fields.emptyTabTechsHint}
         </Text>
       ) : (
-        <LayoutContainer layout="stack" gap="xs">
+        <LayoutContainer layout="row-wrap" align="center" gap="xs">
           {tabs.activeItems.map(({ item, globalIndex }) => (
-            <LayoutContainer
+            <Chip
               key={`${activeCategory}-${globalIndex}`}
-              layout="inline-add"
-              gap="xs"
-              align="center"
-            >
-              <Input
-                aria-label={`${ADMIN_CONSTANTS.profile.fields.stackName} ${globalIndex + 1}`}
-                value={item.name}
-                onChange={(e) => tabs.updateTechName(globalIndex, e.target.value)}
-              />
-              <Button
-                variant="danger-ghost"
-                size="sm"
-                iconOnly
-                ariaLabel={`${ADMIN_CONSTANTS.profile.fields.removeTechAria}: ${item.name}`}
-                leftIcon={<Trash2 size={15} />}
-                onClick={() => tabs.removeTechAt(globalIndex)}
-              />
-            </LayoutContainer>
+              label={item.name}
+              removeAriaLabel={`${ADMIN_CONSTANTS.profile.fields.removeTechAria}: ${item.name}`}
+              onRemove={() => tabs.removeTechAt(globalIndex)}
+            />
           ))}
         </LayoutContainer>
       )}
@@ -156,12 +145,12 @@ export function ProfileStacksSection({
         </Text>
       ) : (
         <LayoutContainer layout="stack" gap="sm">
-          <LayoutContainer layout="row-wrap" align="center" gap="xs">
+          <LayoutContainer layout="tab-tray" gap="xs">
             {tabs.categories.map((category) => (
               <Button
                 key={category}
                 size="sm"
-                variant={tabs.activeCategory === category ? "primary" : "secondary"}
+                variant={tabs.activeCategory === category ? "primary" : "ghost"}
                 onClick={() => tabs.selectCategory(category)}
               >
                 {`${category} (${tabs.categoryCounts[category] ?? 0})`}
